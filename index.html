@@ -1,0 +1,1974 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="assets/img-dfd81b40b6f6.png" />
+    <title>Clipia Rétro Arcade — 3 modèles de bornes murales à écran tactile : Clipia Slim, Clipia Néon et Clipia Ultra</title>
+    <meta name="description" content="Clipia Rétro Arcade : trois bornes d'arcade murales plates imprimées en 3D, écran tactile 24 pouces sur toute la gamme, 2 joueurs. Clipia Slim, la référence ; Clipia Néon, déclinée en coloris LED ; Clipia Ultra, le premium jukebox au nouveau design futuriste. Choisis ton modèle, découvre sa page dédiée, et monte ta borne toi-même avec la notice illustrée étape par étape." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        --bg: #06060c;
+        --bg-2: #0b0b16;
+        --panel: #10101e;
+        --panel-2: #151527;
+        --line: #262640;
+        --txt: #f2f2fa;
+        --muted: #a7a7c4;
+        --cyan: #22e6ff;
+        --violet: #a259ff;
+        --orange: #ff7a1a;
+        --red: #ff3b4e;
+        --green: #3dff9e;
+        --radius: 18px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--txt);
+        font-family: "Rajdhani", system-ui, sans-serif;
+        font-size: 1.125rem;
+        line-height: 1.5;
+        overflow-x: hidden;
+      }
+      img { max-width: 100%; display: block; }
+      h1, h2, h3, .display { font-family: "Orbitron", sans-serif; letter-spacing: .02em; }
+      a { color: var(--cyan); }
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- SITE HEADER / LOGO ---------- */
+      .site-head { background: #000; border-bottom: 1px solid var(--line); position: relative; z-index: 5; }
+      .site-head-inner { max-width: 1180px; margin: 0 auto; padding: 8px 20px; display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+      .site-head .logo-link { display: inline-flex; align-items: center; line-height: 0; }
+      .site-head .logo-img { height: 86px; width: auto; }
+      .site-nav { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-left: auto; }
+      .site-nav a { font-family: "Orbitron", sans-serif; font-weight: 700; font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); text-decoration: none; padding: 10px 2px; }
+      .site-nav a:hover, .site-nav a:focus { color: var(--cyan); }
+      .foot-logo { height: 84px; width: auto; display: block; margin-bottom: 8px; }
+      .sticky-logo { width: 56px; height: 42px; object-fit: contain; flex: 0 0 auto; }
+      @media (max-width: 640px) {
+        .site-head .logo-img { height: 64px; }
+        .site-nav { margin-left: 0; }
+        .site-nav a { font-size: .78rem; padding: 8px 2px; }
+      }
+
+      /* ---------- HERO ---------- */
+      .hero { position: relative; }
+      .hero-media { position: relative; }
+      .hero-media img { width: 100%; height: min(78vh, 640px); object-fit: cover; object-position: center 38%; }
+      .hero-media::after {
+        content: ""; position: absolute; inset: 0;
+        background: linear-gradient(180deg, rgba(6,6,12,.25) 0%, rgba(6,6,12,0) 30%, rgba(6,6,12,.55) 72%, var(--bg) 100%);
+      }
+      .hero-content { position: relative; margin-top: 30px; z-index: 2; }
+      .hero-tag {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: rgba(11,11,22,.82); border: 1px solid var(--line);
+        padding: 7px 14px; border-radius: 999px; font-weight: 600; font-size: .95rem;
+        text-transform: uppercase; letter-spacing: .12em; color: var(--cyan);
+        backdrop-filter: blur(6px);
+      }
+      .hero-tag .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+      h1 { font-size: clamp(2rem, 6.2vw, 4.1rem); font-weight: 900; line-height: 1.04; margin: 18px 0 14px; text-transform: uppercase; }
+      h1 .grad { background: linear-gradient(92deg, var(--cyan) 10%, var(--violet) 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .hero-sub { font-size: clamp(1.15rem, 2.4vw, 1.45rem); color: var(--muted); max-width: 640px; margin: 0 0 26px; font-weight: 500; }
+      .hero-sub strong { color: var(--txt); }
+      .cta-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+        font-family: "Orbitron", sans-serif; font-weight: 700; font-size: .98rem;
+        text-decoration: none; border-radius: 12px; padding: 14px 24px; min-height: 52px;
+        border: 1px solid transparent; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease;
+      }
+      .btn:active { transform: scale(.98); }
+      .btn-plan { background: linear-gradient(92deg, var(--cyan), var(--violet)); color: #06060c; box-shadow: 0 8px 30px rgba(34,230,255,.25); }
+      .btn-full { background: var(--panel-2); color: var(--txt); border-color: var(--line); }
+      .btn-full b { color: var(--orange); }
+      .btn small { font-family: "Rajdhani", sans-serif; font-weight: 600; opacity: .85; font-size: .85rem; display: block; line-height: 1.1; }
+      .btn .stack { text-align: left; line-height: 1.15; }
+      .spec-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; padding: 0; list-style: none; }
+      .spec-chips li {
+        border: 1px solid var(--line); background: var(--bg-2); border-radius: 10px;
+        padding: 9px 14px; font-weight: 600; font-size: 1rem;
+      }
+      .spec-chips li span { color: var(--cyan); font-family: "Orbitron", sans-serif; font-size: .92rem; margin-right: 6px; }
+
+      /* ---------- TACTILE SUR TOUTE LA GAMME ---------- */
+      .touch-band {
+        border: 1px solid rgba(34,230,255,.55); border-radius: var(--radius);
+        background: linear-gradient(120deg, rgba(34,230,255,.10), rgba(162,89,255,.10) 58%, rgba(255,122,26,.07));
+        padding: 30px 30px 26px;
+      }
+      .touch-kicker {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: "Orbitron", sans-serif; font-weight: 700; font-size: .8rem;
+        letter-spacing: .12em; text-transform: uppercase; color: var(--cyan);
+        border: 1px solid rgba(34,230,255,.5); border-radius: 999px; padding: 6px 14px;
+        background: rgba(6,6,12,.55);
+      }
+      .touch-band h2 { font-size: clamp(1.5rem, 3.8vw, 2.3rem); font-weight: 800; text-transform: uppercase; margin: 16px 0 10px; line-height: 1.14; }
+      .touch-band h2 .grad { background: linear-gradient(92deg, var(--cyan) 10%, var(--violet) 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .touch-band > p { color: var(--muted); font-weight: 500; margin: 0 0 20px; max-width: 860px; font-size: 1.12rem; }
+      .touch-band > p strong { color: var(--txt); }
+      .touch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .touch-item { background: rgba(6,6,12,.55); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+      .touch-item b { display: block; font-family: "Orbitron", sans-serif; font-size: 1rem; text-transform: uppercase; margin-bottom: 4px; }
+      .touch-item span { color: var(--muted); font-weight: 600; font-size: 1rem; line-height: 1.35; display: block; }
+      .touch-item span em { color: var(--cyan); font-style: normal; font-weight: 700; }
+      @media (max-width: 900px) { .touch-grid { grid-template-columns: 1fr; } .touch-band { padding: 24px 20px 20px; } }
+
+      /* ---------- SECTIONS ---------- */
+      section { padding: 72px 0 8px; }
+      .sec-head { max-width: 720px; margin-bottom: 30px; }
+      .sec-head h2 { font-size: clamp(1.55rem, 4vw, 2.4rem); font-weight: 800; text-transform: uppercase; margin: 0 0 10px; line-height: 1.12; }
+      .sec-head p { color: var(--muted); margin: 0; font-size: 1.15rem; font-weight: 500; }
+
+      /* ---------- VIDEO SLOTS ---------- */
+      .video-grid { display: grid; grid-template-columns: 1fr; gap: 20px; max-width: 780px; }
+      .video-card {
+        margin: 0; border-radius: var(--radius); overflow: hidden;
+        border: 1px solid var(--line); background: var(--panel);
+        display: flex; flex-direction: column;
+      }
+      .video-slot {
+        position: relative; overflow: hidden; background: #000; aspect-ratio: 16/9; flex: 0 0 auto;
+      }
+      .video-slot video {
+        width: 100%; height: 100%; display: block; object-fit: cover; background: #000;
+      }
+      .video-caption { padding: 16px 18px 18px; }
+      .video-caption .v-title {
+        font-family: "Orbitron", sans-serif; font-weight: 700; font-size: 1.02rem;
+        text-transform: uppercase; margin: 0 0 6px; line-height: 1.25;
+      }
+      .video-caption .v-title span { color: var(--cyan); }
+      .video-caption p { margin: 0; color: var(--muted); font-weight: 500; font-size: 1rem; }
+      .video-meta {
+        display: inline-flex; align-items: center; gap: 7px; margin-top: 12px;
+        font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: .78rem;
+        color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px;
+        background: var(--bg-2);
+      }
+      .video-meta .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+
+      /* ---------- DESIGN SWITCHER ---------- */
+      .design-switch { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+      .design-btn {
+        font-family: "Orbitron", sans-serif; font-weight: 700; font-size: .95rem;
+        background: var(--panel); color: var(--muted); border: 1px solid var(--line);
+        border-radius: 999px; padding: 12px 22px; min-height: 48px; cursor: pointer;
+      }
+      .design-btn[aria-pressed="true"] { color: #06060c; background: linear-gradient(92deg, var(--cyan), var(--violet)); border-color: transparent; }
+      .design-stage { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); position: relative; }
+      .design-stage img { width: 100%; aspect-ratio: 5/4; object-fit: cover; }
+      .design-caption {
+        position: absolute; left: 0; right: 0; bottom: 0; padding: 42px 22px 16px;
+        background: linear-gradient(180deg, transparent, rgba(6,6,12,.88));
+        font-weight: 600; font-size: 1.05rem;
+      }
+      .design-caption b { font-family: "Orbitron", sans-serif; text-transform: uppercase; font-size: .95rem; display: block; }
+
+      /* ---------- COLOR SWATCHES ---------- */
+      .swatches { display: flex; flex-wrap: wrap; gap: 10px; }
+      .swatch {
+        display: inline-flex; align-items: center; gap: 10px;
+        font-family: "Rajdhani", sans-serif; font-weight: 700; font-size: 1rem;
+        background: var(--panel); color: var(--muted); border: 1px solid var(--line);
+        border-radius: 999px; padding: 9px 18px 9px 10px; min-height: 48px; cursor: pointer;
+        transition: border-color .15s ease, color .15s ease, background .15s ease;
+      }
+      .swatch .dot {
+        flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%;
+        border: 2px solid rgba(255,255,255,.25);
+      }
+      .swatch .dot-cyan { background: linear-gradient(135deg, var(--cyan) 15%, var(--violet) 90%); box-shadow: 0 0 12px rgba(34,230,255,.55); }
+      .swatch .dot-verte { background: #2bff7d; box-shadow: 0 0 12px rgba(43,255,125,.55); }
+      .swatch .dot-jaune { background: #ffc21a; box-shadow: 0 0 12px rgba(255,194,26,.55); }
+      .swatch .dot-orange { background: #ff7a1a; box-shadow: 0 0 12px rgba(255,122,26,.55); }
+      .swatch[aria-pressed="true"] { color: var(--txt); border-color: var(--cyan); background: var(--panel-2); box-shadow: 0 0 0 1px var(--cyan); }
+      .swatch[aria-pressed="true"] .dot { border-color: #fff; }
+      .color-name-line { margin: 16px 0 0; font-weight: 600; font-size: 1.08rem; }
+      .color-name-line b { font-family: "Orbitron", sans-serif; font-size: .98rem; color: var(--cyan); }
+
+      /* ---------- BUY PICKER ---------- */
+      .buy-picker {
+        display: grid; grid-template-columns: 300px 1fr; gap: 24px; align-items: center;
+        background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 20px; margin-bottom: 26px;
+      }
+      .buy-picker .bp-media { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+      .buy-picker .bp-media img { width: 100%; aspect-ratio: 5/4; object-fit: cover; }
+      .buy-picker h3 { margin: 0 0 4px; font-size: 1.15rem; text-transform: uppercase; }
+      .buy-picker .bp-note { color: var(--muted); font-weight: 500; margin: 12px 0 0; font-size: 1rem; }
+
+      /* ---------- SPLIT ---------- */
+      .split { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; align-items: center; }
+      .split .media { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+      .split .media img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4/3.4; }
+      .split h2 { font-size: clamp(1.5rem, 3.6vw, 2.2rem); text-transform: uppercase; margin: 0 0 12px; line-height: 1.15; }
+      .split p { color: var(--muted); font-weight: 500; margin: 0 0 14px; }
+      .split p strong { color: var(--txt); }
+      .feat-list { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 12px; }
+      .feat-list li { display: flex; gap: 12px; align-items: flex-start; font-weight: 600; }
+      .feat-list .ic { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: rgba(34,230,255,.12); border: 1px solid rgba(34,230,255,.35); margin-top: 1px; }
+      .feat-list small { display: block; color: var(--muted); font-weight: 500; }
+
+      /* ---------- TECH SPECS ---------- */
+      .spec-table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+      .spec-table th, .spec-table td { padding: 13px 18px; text-align: left; border-bottom: 1px solid var(--line); }
+      .spec-table tr:last-child th, .spec-table tr:last-child td { border-bottom: none; }
+      .spec-table th { font-family: "Orbitron", sans-serif; font-size: .88rem; text-transform: uppercase; letter-spacing: .06em; color: var(--cyan); width: 42%; font-weight: 700; }
+      .spec-table td { font-weight: 600; }
+
+      /* ---------- OFFERS ---------- */
+      .offers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
+      .offer {
+        background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 28px 26px; display: flex; flex-direction: column; position: relative;
+      }
+      .offer.hot { border-color: rgba(255,122,26,.65); box-shadow: 0 0 0 1px rgba(255,122,26,.35), 0 18px 50px rgba(255,122,26,.08); }
+      .offer-flag {
+        position: absolute; top: -14px; right: 22px; background: linear-gradient(92deg, var(--orange), var(--red));
+        color: #fff; font-family: "Orbitron", sans-serif; font-weight: 700; font-size: .8rem;
+        padding: 7px 14px; border-radius: 999px; text-transform: uppercase; letter-spacing: .06em;
+      }
+      .offer h3 { font-size: 1.3rem; text-transform: uppercase; margin: 0 0 4px; }
+      .offer .who { color: var(--muted); font-weight: 500; margin: 0 0 18px; }
+      .price { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+      .price .now { font-family: "Orbitron", sans-serif; font-size: 2.6rem; font-weight: 900; line-height: 1; }
+      .price .was { color: var(--muted); text-decoration: line-through; font-weight: 700; font-size: 1.3rem; }
+      .price-note { color: var(--green); font-weight: 700; margin: 0 0 18px; }
+      .delivery-note {
+        display: flex; gap: 10px; align-items: center; background: rgba(255,122,26,.1);
+        border: 1px solid rgba(255,122,26,.45); border-radius: 12px; padding: 12px 14px;
+        font-weight: 700; margin-bottom: 18px;
+      }
+      .delivery-note b { font-family: "Orbitron", sans-serif; color: var(--orange); text-transform: uppercase; font-size: .92rem; }
+      .offer ul { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 10px; }
+      .offer ul li { display: flex; gap: 10px; font-weight: 600; align-items: flex-start; }
+      .offer ul li::before { content: "▸"; color: var(--cyan); font-weight: 700; flex: 0 0 auto; }
+      .offer ul li small { display: block; color: var(--muted); font-weight: 500; }
+      .offer .btn { margin-top: auto; width: 100%; }
+      .btn-order-plan { background: linear-gradient(92deg, var(--cyan), var(--violet)); color: #06060c; }
+      .btn-order-kit { background: linear-gradient(92deg, var(--violet), var(--cyan)); color: #06060c; }
+      .btn-order-full { background: linear-gradient(92deg, var(--orange), var(--red)); color: #fff; }
+      .tva-note { color: var(--muted); font-weight: 600; font-size: .95rem; margin: 0 0 18px; }
+      /* ---------- DELIVERY OPTIONS ---------- */
+      .deliv-block { margin-bottom: 18px; }
+      .deliv-title { font-family: "Orbitron", sans-serif; font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 10px; }
+      .deliv-opts { display: grid; gap: 10px; }
+      .deliv-btn {
+        text-align: left; background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px;
+        padding: 12px 14px; cursor: pointer; color: var(--txt); font-family: "Rajdhani", sans-serif;
+        transition: border-color .15s ease, background .15s ease;
+      }
+      .deliv-btn b { display: block; font-family: "Orbitron", sans-serif; font-size: .92rem; text-transform: uppercase; margin-bottom: 2px; }
+      .deliv-btn span { color: var(--muted); font-weight: 600; font-size: .98rem; line-height: 1.35; display: block; }
+      .deliv-btn[aria-pressed="true"] { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan); background: var(--panel-2); }
+      .deliv-btn[aria-pressed="true"] b { color: var(--cyan); }
+      .deliv-note { margin: 10px 0 0; color: var(--muted); font-weight: 600; font-size: .98rem; }
+      .deliv-note b { color: var(--green); }
+      .pay-note { margin: 10px 0 0; color: var(--muted); font-weight: 600; font-size: .95rem; line-height: 1.4; }
+      .pay-note b { color: var(--txt); }
+      .offer .btn + .btn { margin-top: 10px; }
+      .btn-wa { background: var(--panel-2); color: var(--txt); border-color: rgba(61,255,158,.5); }
+      .order-alt { text-align: center; color: var(--muted); font-weight: 600; margin-top: 12px; font-size: 1rem; }
+      .order-alt a { font-weight: 700; text-decoration: none; }
+
+
+      /* ---------- GALLERY ---------- */
+      .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .gallery figure { margin: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); position: relative; }
+      .gallery img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+      .gallery figcaption {
+        position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 14px 10px;
+        background: linear-gradient(180deg, transparent, rgba(6,6,12,.85));
+        font-weight: 600; font-size: .98rem;
+      }
+
+      /* ---------- MODEL SELECTOR ---------- */
+      .model-switch { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px; }
+      .model-btn {
+        text-align: left; background: var(--panel); color: var(--txt); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 18px 20px; cursor: pointer; min-height: 92px;
+        font-family: "Rajdhani", sans-serif; transition: border-color .15s ease, background .15s ease;
+        text-decoration: none; display: block;
+      }
+      .model-btn:hover, .model-btn:focus { border-color: var(--cyan); background: var(--panel-2); }
+      .model-btn:hover .m-num, .model-btn:focus .m-num { color: var(--cyan); }
+      .model-btn .m-num { display: block; font-family: "Orbitron", sans-serif; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+      .model-btn .m-name { display: block; font-family: "Orbitron", sans-serif; font-weight: 800; font-size: 1.18rem; text-transform: uppercase; line-height: 1.15; }
+      .model-btn .m-tag { display: block; color: var(--muted); font-weight: 600; font-size: .98rem; margin-top: 4px; line-height: 1.3; }
+      .model-btn[aria-pressed="true"] { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan); background: var(--panel-2); }
+      .model-btn[aria-pressed="true"] .m-num { color: var(--cyan); }
+      .model-panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+      .model-panel-top { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+      .model-panel-media { position: relative; min-height: 280px; }
+      .model-panel-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .model-status {
+        position: absolute; top: 14px; left: 14px; z-index: 2;
+        font-family: "Orbitron", sans-serif; font-weight: 700; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase;
+        padding: 7px 12px; border-radius: 999px; background: rgba(6,6,12,.85); border: 1px solid var(--green); color: var(--green);
+      }
+      .model-status.wait { border-color: var(--orange); color: var(--orange); }
+      .model-panel-body { padding: 26px 28px; }
+      .model-panel-body h3 { margin: 0 0 4px; font-size: 1.5rem; text-transform: uppercase; line-height: 1.15; }
+      .model-panel-body .m-sub { color: var(--cyan); font-family: "Orbitron", sans-serif; font-size: .9rem; text-transform: uppercase; letter-spacing: .06em; margin: 0 0 14px; }
+      .model-panel-body p { color: var(--muted); font-weight: 500; margin: 0 0 14px; }
+      .model-panel-body p strong { color: var(--txt); }
+      .model-price-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 16px; margin: 0 0 16px; }
+      .model-price-row .mp-now { font-family: "Orbitron", sans-serif; font-size: 2rem; font-weight: 900; line-height: 1; }
+      .model-price-row .mp-was { color: var(--muted); text-decoration: line-through; font-weight: 700; font-size: 1.15rem; }
+      .model-price-row .mp-note { color: var(--green); font-weight: 700; }
+      .model-feats { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 8px; }
+      .model-feats li { display: flex; gap: 10px; font-weight: 600; align-items: flex-start; }
+      .model-feats li::before { content: "▸"; color: var(--cyan); font-weight: 700; flex: 0 0 auto; }
+      .model-feats li small { display: block; color: var(--muted); font-weight: 500; }
+
+      /* ---------- STORYBOARD STRIP ---------- */
+      .story-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+      .story-strip figure { margin: 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); position: relative; }
+      .story-strip img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+      .story-strip figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 12px 9px; background: linear-gradient(180deg, transparent, rgba(6,6,12,.88)); font-weight: 600; font-size: .92rem; }
+      .story-strip figcaption b { font-family: "Orbitron", sans-serif; font-size: .8rem; text-transform: uppercase; display: block; color: var(--cyan); }
+      .prod-badge {
+        display: inline-flex; align-items: center; gap: 7px; margin-top: 12px;
+        font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .78rem;
+        color: var(--orange); border: 1px solid rgba(255,122,26,.55); border-radius: 999px; padding: 5px 12px; background: rgba(255,122,26,.08);
+      }
+      .prod-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 8px var(--orange); }
+      .prod-badge.ok { color: var(--green); border-color: rgba(61,255,158,.5); background: rgba(61,255,158,.07); }
+      .prod-badge.ok .dot { background: var(--green); box-shadow: 0 0 8px var(--green); }
+
+      /* ---------- VIDEO CONTACT ---------- */
+      .video-contact {
+        display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+        margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line);
+      }
+      .video-contact .vc-label { width: 100%; font-weight: 700; color: var(--txt); font-size: 1rem; }
+      .video-contact .vc-label span { color: var(--muted); font-weight: 500; }
+      .btn-call { background: var(--panel-2); color: var(--txt); border-color: var(--line); padding: 10px 18px; min-height: 48px; font-size: .88rem; }
+      .btn-wa-video { background: rgba(61,255,158,.12); color: var(--txt); border-color: rgba(61,255,158,.55); padding: 10px 18px; min-height: 48px; font-size: .88rem; }
+
+      /* ---------- MONTAGE CARDS ---------- */
+      .montage-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+      .montage-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+      .montage-card .mc-media { position: relative; }
+      .montage-card .mc-media img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+      .montage-card .mc-body { padding: 18px 20px 22px; display: flex; flex-direction: column; flex: 1; }
+      .montage-card h3 { margin: 0 0 6px; font-size: 1.05rem; text-transform: uppercase; line-height: 1.25; }
+      .montage-card h3 span { color: var(--cyan); }
+      .montage-card p { margin: 0 0 12px; color: var(--muted); font-weight: 500; font-size: 1rem; }
+      .montage-card ol { margin: 0 0 6px; padding-left: 20px; color: var(--txt); font-weight: 600; display: grid; gap: 5px; font-size: .98rem; }
+      .montage-card ol small { color: var(--muted); font-weight: 500; }
+
+      /* ---------- COMPARE TABLE ---------- */
+      .compare-table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+      .compare-table th, .compare-table td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+      .compare-table tr:last-child td { border-bottom: none; }
+      .compare-table thead th { font-family: "Orbitron", sans-serif; font-size: .9rem; text-transform: uppercase; color: var(--cyan); background: var(--panel-2); }
+      .compare-table td { font-weight: 600; }
+      .compare-table td small { display: block; color: var(--muted); font-weight: 500; }
+      .compare-table td.hl { font-family: "Orbitron", sans-serif; color: var(--cyan); white-space: nowrap; }
+
+      .offer-wide { margin-top: 22px; border-color: rgba(162,89,255,.6); box-shadow: 0 0 0 1px rgba(162,89,255,.3); }
+      .offer-wide .offer-grid { display: grid; grid-template-columns: 320px 1fr; gap: 24px; align-items: start; }
+      .offer-wide .ow-media { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+      .offer-wide .ow-media img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+
+      /* ---------- FAQ ---------- */
+      .faq { display: grid; gap: 12px; max-width: 820px; }
+      .faq details { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+      .faq summary { cursor: pointer; padding: 16px 20px; font-family: "Orbitron", sans-serif; font-weight: 700; font-size: .98rem; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq summary::after { content: "+"; color: var(--cyan); font-size: 1.5rem; font-family: "Rajdhani", sans-serif; }
+      .faq details[open ] summary::after { content: "–"; }
+      .faq details p { margin: 0; padding: 0 20px 18px; color: var(--muted); font-weight: 500; }
+
+      /* ---------- FOOTER ---------- */
+      footer { margin-top: 84px; border-top: 1px solid var(--line); background: var(--bg-2); }
+      .foot { padding: 34px 0 110px; display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; align-items: center; }
+      .foot .brand { font-family: "Orbitron", sans-serif; font-weight: 800; text-transform: uppercase; }
+      .foot .brand span { color: var(--cyan); }
+      .foot p { margin: 4px 0 0; color: var(--muted); font-weight: 500; font-size: 1rem; }
+      .foot a.tel { font-family: "Orbitron", sans-serif; font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+
+      /* ---------- STICKY BAR ---------- */
+      .sticky-bar {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+        background: rgba(9,9,18,.92); backdrop-filter: blur(10px);
+        border-top: 1px solid var(--line);
+        padding: 10px 14px calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        display: none;
+      }
+      .sticky-inner { max-width: 1180px; margin: 0 auto; display: flex; gap: 10px; align-items: center; }
+      .sticky-inner .sp { flex: 1; min-width: 0; }
+      .sticky-inner .sp b { font-family: "Orbitron", sans-serif; display: block; font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .sticky-inner .sp span { color: var(--muted); font-weight: 600; font-size: .9rem; }
+      .sticky-inner .btn { padding: 10px 16px; min-height: 48px; font-size: .88rem; }
+
+      @media (max-width: 900px) {
+        .video-grid, .offers, .split, .buy-picker, .model-switch, .montage-grid, .model-panel-top, .offer-wide .offer-grid { grid-template-columns: 1fr; }
+        .model-panel-media { min-height: 0; }
+        .model-panel-media img { position: static; aspect-ratio: 5/4; }
+        .gallery { grid-template-columns: repeat(2, 1fr); }
+        .hero-content { margin-top: 22px; }
+        section { padding-top: 54px; }
+        .compare-wrap { overflow-x: visible; }
+        .compare-table thead { display: none; }
+        .compare-table, .compare-table tbody, .compare-table tr, .compare-table td { display: block; width: 100%; }
+        .compare-table tr { border-bottom: 1px solid var(--line); padding: 8px 0; }
+        .compare-table td { border-bottom: none; padding: 7px 16px; }
+      }
+      @media (max-width: 640px) {
+        .sticky-bar { display: block; }
+        .story-strip { grid-template-columns: 1fr; }
+        .gallery { grid-template-columns: 1fr 1fr; gap: 10px; }
+        .cta-row .btn { flex: 1 1 100%; }
+        .spec-table th { width: 48%; }
+      }
+
+      /* ---------- NAV TABS (pages modèles) ---------- */
+      .site-nav a.nav-tab { border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; color: var(--txt); background: var(--panel); }
+      .site-nav a.nav-tab:hover, .site-nav a.nav-tab:focus { border-color: var(--cyan); color: var(--cyan); }
+      .site-nav a.nav-tab[aria-current="page"] { background: linear-gradient(92deg, var(--cyan), var(--violet)); color: #06060c; border-color: transparent; }
+
+      /* ---------- HERO CAROUSEL ---------- */
+      .hero-carousel { position: relative; height: min(78vh, 640px); overflow: hidden; background: #000; }
+      .hero-carousel::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(180deg, rgba(6,6,12,.18) 0%, rgba(6,6,12,0) 26%, rgba(6,6,12,0) 62%, rgba(6,6,12,.55) 82%, var(--bg) 100%); }
+      .hc-slide { position: absolute; inset: 0; display: none; }
+      .hc-slide.is-active { display: block; z-index: 1; }
+      .hc-slide img { width: 100%; height: 100%; object-fit: cover; object-position: center 42%; display: block; }
+      .hc-img-link { display: block; width: 100%; height: 100%; cursor: pointer; }
+      .hc-img-link:focus-visible { outline: 3px solid var(--cyan); outline-offset: -3px; }
+      .hc-caption { position: absolute; z-index: 4; top: 26px; left: 20px; max-width: min(560px, calc(100% - 40px)); background: rgba(6,6,12,.72); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; backdrop-filter: blur(6px); pointer-events: none; }
+      .hc-caption .btn { pointer-events: auto; }
+      .hc-kicker { display: block; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; color: var(--green); margin-bottom: 4px; }
+      .hc-kicker.wait { color: var(--orange); }
+      .hc-name { display: block; font-family: "Orbitron", sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(1.7rem, 4.6vw, 3rem); line-height: 1.05; }
+      .hc-tag { display: block; color: var(--muted); font-weight: 600; font-size: 1.05rem; margin: 8px 0 14px; line-height: 1.4; }
+      .hc-tag b { color: var(--txt); }
+      .hc-arrow { position: absolute; z-index: 5; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: rgba(6,6,12,.7); color: var(--txt); font-size: 1.7rem; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+      .hc-arrow:hover, .hc-arrow:focus { border-color: var(--cyan); color: var(--cyan); }
+      .hc-prev { left: 14px; } .hc-next { right: 14px; }
+      .hc-dots { position: absolute; z-index: 5; top: 26px; right: 20px; display: flex; gap: 8px; }
+      .hc-dot { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: rgba(6,6,12,.7); color: var(--muted); font-family: "Orbitron", sans-serif; font-weight: 700; font-size: .85rem; cursor: pointer; }
+      .hc-dot[aria-pressed="true"] { background: linear-gradient(92deg, var(--cyan), var(--violet)); color: #06060c; border-color: transparent; }
+      @media (max-width: 640px) {
+        .hero-carousel { height: min(62vh, 480px); }
+        .hc-caption { top: 14px; left: 12px; padding: 13px 15px; }
+        .hc-tag { font-size: .95rem; margin-bottom: 10px; }
+        .hc-dots { top: auto; bottom: 128px; right: 12px; }
+        .hc-arrow { width: 42px; height: 42px; }
+      }
+
+      /* ---------- PAGES MODÈLES ---------- */
+      .page-view { padding: 34px 0 10px; }
+      .mp-back { display: inline-flex; align-items: center; gap: 8px; font-family: "Orbitron", sans-serif; font-weight: 700; font-size: .88rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 10px 18px; margin-bottom: 22px; }
+      .mp-back:hover, .mp-back:focus { color: var(--cyan); border-color: var(--cyan); }
+      .mp-status { position: static; display: inline-flex; }
+      .mp-title { font-size: clamp(2rem, 6vw, 3.4rem); font-weight: 900; text-transform: uppercase; margin: 12px 0 6px; line-height: 1.05; }
+      .mp-sub { color: var(--cyan); font-family: "Orbitron", sans-serif; font-size: .95rem; text-transform: uppercase; letter-spacing: .06em; margin: 0 0 18px; }
+      .mp-hero { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); cursor: zoom-in; }
+      .mp-scale-note { color: var(--muted); font-weight: 600; font-size: .98rem; margin: 10px 0 0; }
+      .mp-scale-note b { color: var(--green); }
+      .mp-desc { font-size: 1.18rem; color: var(--muted); font-weight: 500; max-width: 860px; }
+      .mp-desc strong { color: var(--txt); }
+      .mp-h2 { font-size: clamp(1.4rem, 3.6vw, 2rem); text-transform: uppercase; margin: 40px 0 14px; }
+      .mp-price-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 16px; margin: 6px 0 4px; }
+      .mp-price-row .mp-now { font-family: "Orbitron", sans-serif; font-size: 2.4rem; font-weight: 900; line-height: 1; }
+      .mp-price-row .mp-was { color: var(--muted); text-decoration: line-through; font-weight: 700; font-size: 1.25rem; }
+      .mp-price-row .mp-note { color: var(--green); font-weight: 700; }
+      .mp-offers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .mp-offer { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; }
+      .mp-offer h3 { margin: 0 0 4px; font-size: 1.05rem; text-transform: uppercase; }
+      .mp-offer .mp-offer-price { font-family: "Orbitron", sans-serif; font-size: 1.7rem; font-weight: 900; margin: 4px 0 8px; }
+      .mp-offer .mp-offer-price .was { color: var(--muted); text-decoration: line-through; font-size: 1.05rem; font-weight: 700; margin-left: 8px; }
+      .mp-offer p { color: var(--muted); font-weight: 500; margin: 0 0 14px; font-size: 1rem; }
+      .mp-offer .btn { margin-top: auto; width: 100%; }
+      .mp-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .mp-opt { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+      .mp-opt h3 { margin: 0 0 8px; font-size: 1.02rem; text-transform: uppercase; }
+      .mp-opt p, .mp-opt li { color: var(--muted); font-weight: 500; }
+      .mp-opt p strong, .mp-opt li strong { color: var(--txt); }
+      .mp-opt ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+      .mp-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .mp-gallery figure { margin: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); position: relative; }
+      .mp-gallery img { width: 100%; aspect-ratio: 4/3; object-fit: cover; cursor: zoom-in; display: block; }
+      .mp-gallery figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 14px 10px; background: linear-gradient(180deg, transparent, rgba(6,6,12,.88)); font-weight: 600; font-size: .95rem; pointer-events: none; }
+      .mp-gallery figcaption span { display: block; color: var(--cyan); font-family: "Orbitron", sans-serif; font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; }
+      .mp-cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+      .mp-panel-link { display: inline-block; margin-top: 14px; font-weight: 700; text-decoration: none; }
+      .gallery img { cursor: zoom-in; }
+      .lb-open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+      .lb-open:focus-visible { outline: 3px solid var(--cyan); outline-offset: -3px; }
+      @media (max-width: 900px) { .mp-offers, .mp-opts { grid-template-columns: 1fr; } .mp-gallery { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 640px) { .mp-gallery { grid-template-columns: 1fr 1fr; gap: 10px; } }
+
+      /* ---------- FILMS PRODUIT & DUO VEDETTE ---------- */
+      .mp-film { margin: 0; }
+      .film-steps { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+      .film-steps li { border: 1px solid var(--line); background: var(--bg-2); border-radius: 999px; padding: 7px 14px; font-weight: 700; font-size: .95rem; }
+      .film-steps li b { color: var(--cyan); font-family: "Orbitron", sans-serif; font-size: .82rem; margin-right: 7px; text-transform: uppercase; letter-spacing: .05em; }
+      .feature-duo { grid-template-columns: 1fr 1fr; margin-top: 14px; }
+      .feature-duo figure { border-color: rgba(34,230,255,.55); box-shadow: 0 0 0 1px rgba(34,230,255,.22); }
+      .feature-duo img { aspect-ratio: 16/10; }
+      .montage-card .mc-media video { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; background: #000; }
+      @media (max-width: 640px) { .feature-duo { grid-template-columns: 1fr; } }
+
+      /* ---------- LIGHTBOX ---------- */
+      .lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(3,3,8,.94); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px; }
+      .lightbox[hidden] { display: none; }
+      .lightbox img { max-width: 100%; max-height: calc(100vh - 150px); object-fit: contain; border-radius: 12px; border: 1px solid var(--line); }
+      .lightbox .lb-cap { color: var(--txt); font-weight: 600; margin: 14px 0 0; text-align: center; max-width: 760px; }
+      .lb-btn { position: absolute; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: rgba(16,16,30,.85); color: var(--txt); font-size: 1.5rem; cursor: pointer; display: grid; place-items: center; }
+      .lb-btn:hover, .lb-btn:focus { border-color: var(--cyan); color: var(--cyan); }
+      .lb-close { top: calc(14px + env(safe-area-inset-top, 0px)); right: 14px; }
+      .lb-prev { left: 12px; top: 50%; transform: translateY(-50%); }
+      .lb-next { right: 12px; top: 50%; transform: translateY(-50%); }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; }
+      }
+
+      /* ---------- PAGES LÉGALES & FAQ ---------- */
+      .legal { max-width: 860px; }
+      .legal h3 { font-size: 1.08rem; text-transform: uppercase; margin: 30px 0 8px; }
+      .legal p { color: var(--muted); font-weight: 500; margin: 0 0 12px; }
+      .legal p strong, .legal li strong { color: var(--txt); }
+      .legal ul { margin: 0 0 12px; padding-left: 20px; display: grid; gap: 6px; }
+      .legal li { color: var(--muted); font-weight: 500; }
+      .legal a { font-weight: 700; }
+      .foot-legal { display: flex; flex-wrap: wrap; gap: 8px 20px; width: 100%; margin-top: 16px; padding-top: 18px; border-top: 1px solid var(--line); }
+      .foot-legal a { color: var(--muted); font-weight: 600; text-decoration: none; font-size: 1rem; padding: 6px 0; }
+      .foot-legal a:hover, .foot-legal a:focus { color: var(--cyan); }
+    </style>
+  </head>
+  <body>
+
+    <!-- ================= EN-TÊTE / LOGO CLIPIA ================= -->
+    <div class="site-head">
+      <div class="site-head-inner">
+        <a class="logo-link" href="#modeles" aria-label="Clipia Rétro Arcade — retour aux modèles">
+          <img class="logo-img" src="assets/img-dfd81b40b6f6.png" alt="Logo Clipia Rétro Arcade : borne d'arcade néon cyan et violet à deux joysticks" />
+        </a>
+        <nav class="site-nav" aria-label="Navigation Clipia Rétro Arcade">
+          <a class="nav-tab" href="#page-slim">Clipia Slim</a>
+          <a class="nav-tab" href="#page-neon">Clipia Néon</a>
+          <a class="nav-tab" href="#page-ultra">Clipia Ultra</a>
+          <a href="#modeles">Modèles Clipia</a>
+          <a href="#tactile">Tactile partout</a>
+          <a href="#videos">Vidéos</a>
+          <a href="#montage">Unboxing &amp; montage</a>
+          <a href="#offres">Offres</a>
+          <a href="#ultra">Clipia Ultra</a>
+        </nav>
+      </div>
+    </div>
+
+    <div id="view-home">
+
+    <!-- ================= HERO ================= -->
+    <header class="hero">
+      <div class="hero-carousel" id="hero-carousel" aria-roledescription="carrousel" aria-label="Diaporama des trois modèles Clipia en situation réelle">
+        <div class="hc-slide is-active">
+          <a class="hc-img-link" href="#page-slim" aria-label="Ouvrir la page produit de la Clipia Slim"><img src="assets/img-42bddb321b6b.webp" alt="Clipia Slim en situation réelle : un homme debout joue à un jeu de tir spatial sur la borne murale plate d'environ 70 cm de large, écran tactile 24 pouces à hauteur de poitrine, dans un salon" fetchpriority="high" /></a>
+          <div class="hc-caption">
+            <span class="hc-kicker">Modèle 1 · En vente</span>
+            <span class="hc-name">Clipia Slim</span>
+            <span class="hc-tag">La référence : borne murale plate <b>≈ 70 cm de large</b>, écran <b>tactile 24"</b>, 2 joueurs — ici à sa vraie échelle, joueur debout aux commandes. <b>Dès 19,90 €</b>.</span>
+            <a class="btn btn-plan" href="#page-slim">Découvrir la Clipia Slim</a>
+          </div>
+        </div>
+        <div class="hc-slide">
+          <a class="hc-img-link" href="#page-neon" aria-label="Ouvrir la page produit de la Clipia Néon"><img src="assets/img-452ad78938c1.webp" alt="Clipia Néon en situation réelle : une femme debout joue à un jeu de course rétro sur la borne murale à LED violette, à hauteur de poitrine, dans une chambre gaming" loading="lazy" /></a>
+          <div class="hc-caption">
+            <span class="hc-kicker">Modèle 2 · En vente</span>
+            <span class="hc-name">Clipia Néon</span>
+            <span class="hc-tag">La même borne que la Slim, <b>écran tactile 24"</b>, déclinée en <b>couleurs de LED</b> — ici en violet, dans une chambre gaming, à sa vraie échelle. <b>Mêmes prix que la Slim</b>.</span>
+            <a class="btn btn-plan" href="#page-neon">Découvrir la Clipia Néon</a>
+          </div>
+        </div>
+        <div class="hc-slide">
+          <a class="hc-img-link" href="#page-ultra" aria-label="Ouvrir la page produit de la Clipia Ultra"><img src="assets/img-b1122f3d478f.webp" alt="Clipia Ultra, nouveau design futuriste, en situation réelle : deux joueurs debout jouent sur la borne murale en capsule organique à anneau LED cyan flottant et panneau de commande en aile, dans un salon" loading="lazy" /></a>
+          <div class="hc-caption">
+            <span class="hc-kicker wait">Modèle 3 · Série limitée — liste d'intérêt</span>
+            <span class="hc-name">Clipia Ultra</span>
+            <span class="hc-tag">Le premium <b>jukebox</b> au design futuriste : capsule organique, anneau LED cyan flottant, écran <b>tactile 24"</b> — à sa vraie échelle, deux joueurs aux commandes. <b>1 299 €</b>, 100 unités.</span>
+            <a class="btn btn-plan" href="#page-ultra">Découvrir la Clipia Ultra</a>
+          </div>
+        </div>
+        <button type="button" class="hc-arrow hc-prev" id="hc-prev" aria-label="Modèle précédent">‹</button>
+        <button type="button" class="hc-arrow hc-next" id="hc-next" aria-label="Modèle suivant">›</button>
+        <div class="hc-dots" role="group" aria-label="Choisir le modèle affiché">
+          <button type="button" class="hc-dot" data-slide="0" aria-pressed="true" aria-label="Afficher la Clipia Slim">1</button>
+          <button type="button" class="hc-dot" data-slide="1" aria-pressed="false" aria-label="Afficher la Clipia Néon">2</button>
+          <button type="button" class="hc-dot" data-slide="2" aria-pressed="false" aria-label="Afficher la Clipia Ultra">3</button>
+        </div>
+      </div>
+      <div class="wrap hero-content">
+        <img src="assets/img-dfd81b40b6f6.png" alt="Logo officiel Clipia Rétro Arcade" style="width:min(300px,72vw);height:auto;display:block;margin-bottom:6px;" fetchpriority="high" />
+        <span class="hero-tag"><span class="dot"></span> Clipia Rétro Arcade — 3 modèles de bornes murales</span>
+        <h1>L'arcade légendaire,<br /><span class="grad">accrochée à ton mur.</span></h1>
+        <p class="hero-sub">Trois bornes d'arcade <strong>plates comme un tableau</strong>, imprimées en 3D, pour écran <strong>tactile 24 pouces</strong> et <strong>2 joueurs</strong> : la <strong>Clipia Slim</strong>, la référence ; la <strong>Clipia Néon</strong>, déclinée en coloris LED ; et la <strong>Clipia Ultra</strong>, le premium au nouveau design futuriste qui fait aussi jukebox tactile. <strong>Choisis ton modèle ci-dessous</strong> et ouvre sa page dédiée — et monte ta borne toi-même : aucune n'est livrée montée, c'est toi qui la construis, notice illustrée à l'appui.</p>
+        <div class="cta-row">
+          <a class="btn btn-plan" href="#modeles"><span class="stack">Choisir mon modèle<small>Slim · Néon · Ultra — leurs pages dédiées, films et formules</small></span></a>
+          <a class="btn btn-full" href="#offres"><span class="stack">Les offres Slim &amp; Néon — dès <b>19,90 €</b><small>Plan, Kit Complet 499 € ou Borne Complète 799 €</small></span></a>
+          <a class="btn btn-full" href="#ultra"><span class="stack">Clipia Ultra — <b>1 299 €</b><small>Série limitée 100 unités · liste d'intérêt ouverte</small></span></a>
+        </div>
+        <ul class="spec-chips">
+          <li><span>24"</span>Écran tactile</li>
+          <li><span>100 %</span>Tactile sur toute la gamme</li>
+          <li><span>2P</span>Joueurs</li>
+          <li><span>LED</span>Intégrée</li>
+          <li><span>VESA</span>75 / 100 réglable</li>
+          <li><span>220×220</span>Plateau d'impression</li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- ================= TACTILE SUR TOUTE LA GAMME ================= -->
+    <section id="tactile" style="padding-top:52px;">
+      <div class="wrap">
+        <div class="touch-band">
+          <span class="touch-kicker">Nouveau — sur toute la gamme</span>
+          <h2>Le tactile, sur les 3 modèles. <span class="grad">C'est notre signature.</span></h2>
+          <p>Fini le tactile réservé au modèle premium : la <strong>Clipia Slim</strong> et la <strong>Clipia Néon</strong> passent au <strong>même écran tactile 24 pouces que la Clipia Ultra</strong>. Menus, réglages et sélection des jeux se pilotent au doigt, en plus des joysticks et des boutons — et sur la Slim comme sur la Néon, l'écran tactile est <strong>inclus dans le Kit Complet et la Borne Complète, aux mêmes prix qu'avant</strong>. Une borne murale tactile à ce niveau de gamme, c'est ce qui sépare Clipia des autres bornes.</p>
+          <div class="touch-grid">
+            <div class="touch-item"><b>Clipia Slim</b><span><em>Écran tactile 24"</em> — la référence devient tactile, dès le Kit Complet</span></div>
+            <div class="touch-item"><b>Clipia Néon</b><span><em>Écran tactile 24"</em> — le tactile dans toutes les couleurs de LED</span></div>
+            <div class="touch-item"><b>Clipia Ultra</b><span><em>Écran tactile 24"</em> — le jukebox qui se pilote au doigt</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIDEOS ================= -->
+    <section id="videos">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Le film Clipia : les 3 bornes en animation</h2>
+          <p>25 secondes pour tout voir : le logo Clipia s'anime, puis les trois bornes défilent en situation réelle — la Slim en pleine partie, la Néon et ses couleurs LED, l'Ultra et son univers jukebox — avant de finir sur les <strong>vues éclatées mises en avant</strong>, Slim puis Ultra, et le logo en fin de film. Et pour chaque modèle, sa vidéo de montage complète t'attend plus bas et sur sa page dédiée : unboxing du packaging d'abord, vue éclatée ensuite, montage par un humain jusqu'à la première partie.</p>
+        </div>
+        <div class="video-grid">
+          <figure class="video-card">
+            <div class="video-slot">
+              <video controls playsinline preload="metadata" poster="assets/img-8cb97eea09e1.jpg" aria-label="Film de présentation Clipia : logo animé, les trois bornes Slim, Néon et Ultra en situation, puis les vues éclatées de la Slim et de l'Ultra mises en avant, logo en fin">
+                <source src="assets/vid-03ea2ba34251.mp4" type="video/mp4" />
+                Ton navigateur ne peut pas lire cette vidéo. <a href="assets/vid-03ea2ba34251.mp4">Ouvrir le film des 3 bornes</a>
+              </video>
+            </div>
+            <figcaption class="video-caption">
+              <p class="v-title">Les 3 bornes Clipia en animation — <span>Slim · Néon · Ultra</span></p>
+              <p>Le film officiel des trois modèles, construit à partir des visuels réels des bornes : logo animé en ouverture, les trois bornes en situation l'une après l'autre, puis les vues éclatées de la Slim et de l'Ultra en pleine lumière — c'est elles qui montrent comment chaque kit s'assemble — et le logo Clipia en signature finale.</p>
+              <ol class="film-steps">
+                <li><b>1</b>Logo animé</li>
+                <li><b>2</b>Slim en situation</li>
+                <li><b>3</b>Néon en situation</li>
+                <li><b>4</b>Ultra en situation</li>
+                <li><b>5</b>Vues éclatées Slim puis Ultra</li>
+                <li><b>6</b>Logo final</li>
+              </ol>
+              <span class="video-meta"><span class="dot"></span>Vidéo · 25 s · 16:9 · 1920 × 1080</span>
+              <div class="video-contact">
+                <p class="vc-label">Une question sur les bornes Clipia ? <span>Parle directement à Clipia Studio :</span></p>
+                <a class="btn btn-call" href="tel:+33751880650">07 51 88 06 50</a>
+                <a class="btn btn-wa-video" href="https://wa.me/33751880650?text=Bonjour%20Clipia%20Studio%2C%20j%27ai%20une%20question%20sur%20les%20bornes%20Clipia%20vues%20dans%20le%20film%20des%203%20mod%C3%A8les." target="_blank" rel="noopener">WhatsApp — Clipia Studio</a>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="video-card">
+            <div class="video-slot">
+              <img src="assets/img-7666ff35eb43.webp" alt="Unboxing de la Clipia Slim : le coffret noir Clipia Wall Arcade 24 ouvert à deux mains sur une table, le cadre d'écran à LED cyan et violet calé dans sa mousse, le panneau 2 joueurs, le sachet de visserie, le câble et le guide d'installation" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy" />
+            </div>
+            <figcaption class="video-caption">
+              <p class="v-title">Avant le montage : <span>l'unboxing et les vues éclatées</span></p>
+              <p>Chaque vidéo de montage suit le même ordre, pour les trois modèles : on ouvre d'abord le coffret — l'unboxing du packaging, avec toutes les pièces calées dans leur mousse, la visserie, les câbles et le guide d'installation — puis la vue éclatée montre comment le kit s'assemble, pièce par pièce. Le montage par un humain vient seulement après, jusqu'à la borne au mur et la première partie.</p>
+              <div class="story-strip">
+                <figure>
+                  <img src="assets/img-7666ff35eb43.webp" alt="Unboxing du packaging Clipia Slim : coffret ouvert, pièces calées dans la mousse, guide d'installation posé dessus" loading="lazy" />
+                  <figcaption><b>Étape 1 · Unboxing</b>Le coffret s'ouvre, tout est calé et rangé</figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/img-4b8a68645b20.webp" alt="Vue éclatée technique du kit Clipia Slim : panneau arrière, coins, rails LED, cadre d'écran 24 pouces, panneau 2 joueurs et visserie, séparés et alignés" loading="lazy" />
+                  <figcaption><b>Étape 2 · Vue éclatée Slim</b>Les 37 pièces du kit, avant assemblage</figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/img-07dda52f3c0f.webp" alt="Vue éclatée du nouveau design de la Clipia Ultra : coque capsule, écran tactile 24 pouces, anneau LED cyan, box Android, ampli, deux enceintes 3 pouces et panneau en aile avec spinner, pièces séparées" loading="lazy" />
+                  <figcaption><b>Étape 2 · Vue éclatée Ultra</b>La coque capsule, l'écran tactile et le panneau en aile, pièce par pièce</figcaption>
+                </figure>
+              </div>
+              <span class="prod-badge ok"><span class="dot"></span>Vidéos de montage disponibles — une par modèle, juste en dessous</span>
+              <div class="video-contact">
+                <p class="vc-label">Voir les films de montage : <span>unboxing, vue éclatée, puis le montage par un humain.</span></p>
+                <a class="btn btn-call" href="#montage">Les 3 vidéos de montage</a>
+                <a class="btn btn-wa-video" href="#page-slim">La page Clipia Slim et son film</a>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MODÈLES ================= -->
+    <section id="modeles">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Choisis ton modèle</h2>
+          <p>Trois bornes, trois caractères — toutes murales, plates, pour écran tactile 24 pouces et 2 joueurs, toutes à monter toi-même. <strong>Clique sur un modèle pour ouvrir sa page dédiée</strong> : photos en situation, film de montage, formules, prix et options.</p>
+        </div>
+        <div class="model-switch" role="group" aria-label="Choisir un modèle de borne">
+          <a class="model-btn" href="#page-slim"><span class="m-num">Modèle 1</span><span class="m-name">Clipia Slim</span><span class="m-tag">La borne murale plate de référence, écran tactile 24" — en vente · Voir sa page →</span></a>
+          <a class="model-btn" href="#page-neon"><span class="m-num">Modèle 2</span><span class="m-name">Clipia Néon</span><span class="m-tag">La même borne, écran tactile 24", déclinée en coloris LED — en vente · Voir sa page →</span></a>
+          <a class="model-btn" href="#page-ultra"><span class="m-num">Modèle 3</span><span class="m-name">Clipia Ultra</span><span class="m-tag">Le premium jukebox tactile au nouveau design futuriste — série limitée, liste d'intérêt · Voir sa page →</span></a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= MONTAGE ================= -->
+    <section id="montage">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Unboxing, vue éclatée, montage : la vidéo de chaque modèle</h2>
+          <p>Les trois vidéos de montage sont là — une par modèle, 17 secondes chacune, dans le même ordre : le logo Clipia, <strong>l'unboxing du packaging</strong> (le coffret s'ouvre, toutes les pièces sont là), la <strong>vue éclatée</strong> du kit, puis <strong>le montage par un être humain</strong> jusqu'à la borne montée au mur, en pleine partie — et le logo en final. Lance la vidéo du modèle qui t'intéresse ; chaque page produit reprend aussi son film en grand.</p>
+        </div>
+        <div class="montage-grid">
+          <article class="montage-card">
+            <div class="mc-media">
+              <video controls playsinline preload="none" poster="assets/img-7666ff35eb43.webp" aria-label="Vidéo de montage de la Clipia Slim : logo, unboxing du coffret, vue éclatée du kit, puis la borne montée au mur avec un joueur en pleine partie, logo en fin">
+                <source src="assets/vid-236187d99254.mp4" type="video/mp4" />
+                Ton navigateur ne peut pas lire cette vidéo. <a href="assets/vid-236187d99254.mp4">Ouvrir la vidéo de montage de la Clipia Slim</a>
+              </video>
+              <span class="model-status">Vidéo · 17 s · 16:9</span>
+            </div>
+            <div class="mc-body">
+              <h3>Montage <span>Clipia Slim</span></h3>
+              <p>Le film de montage de la Slim, dans l'ordre : l'unboxing de son coffret, la vue éclatée de ses 37 pièces, puis le montage par un humain — la même borne que la notice illustrée de 37 étapes, façon IKEA.</p>
+              <ol>
+                <li>Logo Clipia <small>— ouverture du film</small></li>
+                <li>L'unboxing <small>— le coffret Wall Arcade 24 s'ouvre : cadre d'écran, panneau 2 joueurs, visserie, câbles et guide, calés dans la mousse</small></li>
+                <li>La vue éclatée <small>— les 37 pièces du kit séparées et alignées : dos mural, coins, rails LED, cadre d'écran, panneau</small></li>
+                <li>Le montage par un humain <small>— la borne assemblée, fixée au mur, et le joueur en pleine partie</small></li>
+                <li>Logo Clipia <small>— signature finale</small></li>
+              </ol>
+              <span class="prod-badge ok"><span class="dot"></span>Vidéo disponible — 17 s · 1920 × 1080</span>
+              <div class="video-contact">
+                <p class="vc-label">Un doute sur le montage de la Clipia Slim ? <span>Clipia Studio te répond :</span></p>
+                <a class="btn btn-call" href="tel:+33751880650">07 51 88 06 50</a>
+                <a class="btn btn-wa-video" href="https://wa.me/33751880650?text=Bonjour%20Clipia%20Studio%2C%20j%27ai%20une%20question%20sur%20le%20montage%20de%20la%20Clipia%20Slim." target="_blank" rel="noopener">WhatsApp — Clipia Studio</a>
+              </div>
+            </div>
+          </article>
+          <article class="montage-card">
+            <div class="mc-media">
+              <video controls playsinline preload="none" poster="assets/img-6fa8627b27b7.webp" aria-label="Vidéo de montage de la Clipia Néon : logo, unboxing du coffret en LED violette, vue éclatée du kit, puis la borne montée au mur avec une joueuse en pleine partie, logo en fin">
+                <source src="assets/vid-b6bfffa9385f.mp4" type="video/mp4" />
+                Ton navigateur ne peut pas lire cette vidéo. <a href="assets/vid-b6bfffa9385f.mp4">Ouvrir la vidéo de montage de la Clipia Néon</a>
+              </video>
+              <span class="model-status">Vidéo · 17 s · 16:9</span>
+            </div>
+            <div class="mc-body">
+              <h3>Montage <span>Clipia Néon</span></h3>
+              <p>Le film de montage de la Néon : même borne et même notice que la Slim, déclinée en couleur — ici l'unboxing en LED violette, dans la chambre gaming.</p>
+              <ol>
+                <li>Logo Clipia <small>— ouverture du film</small></li>
+                <li>L'unboxing <small>— le coffret s'ouvre sur le cadre à LED violette, le panneau 2 joueurs, la visserie, le câble et le guide d'installation</small></li>
+                <li>La vue éclatée <small>— le même kit de 37 pièces que la Slim, séparé et aligné</small></li>
+                <li>Le montage par un humain <small>— la borne assemblée au mur, LED allumée, et la joueuse en pleine partie</small></li>
+                <li>Logo Clipia <small>— signature finale</small></li>
+              </ol>
+              <span class="prod-badge ok"><span class="dot"></span>Vidéo disponible — 17 s · 1920 × 1080</span>
+              <div class="video-contact">
+                <p class="vc-label">Une question sur la Clipia Néon et ses couleurs ? <span>Clipia Studio te répond :</span></p>
+                <a class="btn btn-call" href="tel:+33751880650">07 51 88 06 50</a>
+                <a class="btn btn-wa-video" href="https://wa.me/33751880650?text=Bonjour%20Clipia%20Studio%2C%20j%27ai%20une%20question%20sur%20la%20Clipia%20N%C3%A9on%20et%20le%20montage." target="_blank" rel="noopener">WhatsApp — Clipia Studio</a>
+              </div>
+            </div>
+          </article>
+          <article class="montage-card">
+            <div class="mc-media">
+              <video controls playsinline preload="none" poster="assets/img-db55de62b119.webp" aria-label="Vidéo de montage de la Clipia Ultra : logo, unboxing du grand coffret CLIPIA ULTRA, vue éclatée du kit, puis la borne montée au mur avec des joueurs en pleine partie, logo en fin">
+                <source src="assets/vid-29cf109eec93.mp4" type="video/mp4" />
+                Ton navigateur ne peut pas lire cette vidéo. <a href="assets/vid-29cf109eec93.mp4">Ouvrir la vidéo de montage de la Clipia Ultra</a>
+              </video>
+              <span class="model-status">Vidéo · 17 s · 16:9</span>
+            </div>
+            <div class="mc-body">
+              <h3>Montage <span>Clipia Ultra</span></h3>
+              <p>Le film de montage de l'Ultra, nouveau design futuriste : l'unboxing du grand coffret, la vue éclatée des pièces — coque capsule, écran tactile, enceintes, panneau en aile — puis le montage par un humain jusqu'à la partie. Le prototype est en cours de fabrication — la borne est en liste d'intérêt.</p>
+              <ol>
+                <li>Logo Clipia <small>— ouverture du film</small></li>
+                <li>L'unboxing <small>— le grand coffret CLIPIA ULTRA (environ 85 × 70 × 30 cm) s'ouvre : la coque capsule calée dans sa mousse, le panneau en aile, le kit de fixation, le câble et la notice</small></li>
+                <li>La vue éclatée <small>— coque capsule, écran tactile 24", anneau LED cyan, box Android, ampli, enceintes 3" et panneau en aile avec spinner, pièces séparées</small></li>
+                <li>Le montage par un humain <small>— la borne assemblée au mur, anneau LED cyan allumé, et les joueurs en pleine partie</small></li>
+                <li>Logo Clipia <small>— signature finale</small></li>
+              </ol>
+              <span class="prod-badge ok"><span class="dot"></span>Vidéo disponible — 17 s · 1920 × 1080</span>
+              <div class="video-contact">
+                <p class="vc-label">La Clipia Ultra t'intéresse ? <span>Parle-en directement à Clipia Studio :</span></p>
+                <a class="btn btn-call" href="tel:+33751880650">07 51 88 06 50</a>
+                <a class="btn btn-wa-video" href="https://wa.me/33751880650?text=Bonjour%20Clipia%20Studio%2C%20j%27ai%20une%20question%20sur%20le%20montage%20de%20la%20Clipia%20Ultra." target="_blank" rel="noopener">WhatsApp — Clipia Studio</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DESIGNS ================= -->
+    <section id="designs">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Clipia Néon : choisis ta couleur de LED</h2>
+          <p>C'est le terrain de jeu du Modèle 2, la Clipia Néon. Pas de blanc, pas de plastique cheap : du noir profond, des courbes futuristes et une LED qui court dans les encoches prévues à l'intérieur des pièces. L'aperçu ci-dessous est le rendu 3D de la coque imprimée seule — la structure que tu imprimes ou que tu reçois, avant le montage de l'écran et des joysticks : d'une couleur à l'autre, c'est exactement la même coque, au même angle — seule la teinte du ruban LED change.</p>
+        </div>
+        <div class="design-switch swatches" role="group" aria-label="Choisir la couleur de la LED">
+          <button type="button" class="swatch" data-color="cyan" aria-pressed="true"><span class="dot dot-cyan"></span>LED cyan / violet</button>
+          <button type="button" class="swatch" data-color="verte" aria-pressed="false"><span class="dot dot-verte"></span>LED verte</button>
+          <button type="button" class="swatch" data-color="jaune" aria-pressed="false"><span class="dot dot-jaune"></span>LED jaune doré</button>
+          <button type="button" class="swatch" data-color="orange" aria-pressed="false"><span class="dot dot-orange"></span>LED orange</button>
+        </div>
+        <div class="design-stage">
+          <img id="design-img" src="assets/img-8880366d916f.webp" alt="Rendu 3D de la coque imprimée de la borne murale plate noire (sans écran ni joysticks), vue trois-quarts, ruban LED cyan" />
+          <div class="design-caption" id="design-caption"><b>Noir — LED cyan / violet</b>La coque du modèle de référence, traversée par le ruban LED cyan : l'identité Clipia. Écran et joysticks se montent dedans.</div>
+        </div>
+        <p class="color-name-line">Couleur affichée : <b id="color-name-1">Noir — LED cyan / violet</b></p>
+      </div>
+    </section>
+
+    <!-- ================= SLIM ================= -->
+    <section id="profil">
+      <div class="wrap split">
+        <div class="media">
+          <img src="assets/img-2498ec1be89b.webp" alt="Vue de profil de la borne d'arcade murale : un profil ultra-fin plaqué contre le mur, LED cyan allumée" loading="lazy" />
+        </div>
+        <div>
+          <h2>Plate. Vraiment plate.</h2>
+          <p>Une borne classique, c'est 60 cm de profondeur et la moitié du salon. La Borne Murale Clipia se fixe au mur comme un écran : <strong>le jeu reste, l'encombrement disparaît</strong>.</p>
+          <ul class="feat-list">
+            <li><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M4 20V9l8-5 8 5v11" stroke="#22e6ff" stroke-width="2" stroke-linejoin="round"/></svg></span><span>Fixation murale directe<small>Panneau arrière imprimé avec accroches intégrées, pensé pour rester en place pendant les parties les plus chaudes.</small></span></li>
+            <li><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M5 10l7-7 7 7M5 14l7 7 7-7" stroke="#22e6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Écran tactile réglable dans tous les sens<small>Fixation universelle VESA 75/100, ajustable en avant/arrière et en haut/bas pour caler l'écran tactile 24".</small></span></li>
+            <li><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" stroke="#22e6ff" stroke-width="2" stroke-linejoin="round"/></svg></span><span>LED intégrée, pas collée après coup<small>Les pièces comportent des passages (encoches) prévus pour le ruban LED : le halo fait partie de la structure.</small></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TECHNIQUE ================= -->
+    <section id="technique">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>La technique Clipia : conçue pour être imprimée</h2>
+          <p>Chaque pièce tient sur un plateau standard de 220 × 220 mm et s'emboîte avec les suivantes. Pas de machine exotique, pas de pièce géante impossible à sortir.</p>
+        </div>
+        <div class="split" style="align-items:start;">
+          <div class="media">
+            <img src="assets/img-4b8a68645b20.webp" alt="Vue éclatée technique du kit : panneau arrière, coins arrondis, rails latéraux LED, cadre d'écran 24 pouces, panneau de contrôle 2 joueurs et visserie" loading="lazy" />
+          </div>
+          <table class="spec-table">
+            <tr><th>Format</th><td>Borne murale plate, design futuriste arrondi</td></tr>
+            <tr><th>Écran</th><td>24 pouces tactile — le même écran tactile sur les 3 modèles (non inclus dans le Plan)</td></tr>
+            <tr><th>Fixation écran</th><td>Universelle VESA 75 / 100, réglable avant/arrière et haut/bas</td></tr>
+            <tr><th>Joueurs</th><td>2 — panneau de contrôle double joystick</td></tr>
+            <tr><th>Impression</th><td>Pièces emboîtables, plateau 220 × 220 mm</td></tr>
+            <tr><th>Éclairage</th><td>Passages LED intégrés dans les pièces (encoches prévues)</td></tr>
+            <tr><th>Couleurs LED</th><td>4 au choix : cyan/violet · verte · jaune doré · orange (jamais de blanc)</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= OFFRES ================= -->
+    <section id="offres">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Clipia Slim &amp; Néon : trois façons de l'avoir chez toi</h2>
+          <p>Ces trois offres couvrent la Clipia Slim (Modèle 1) et la Clipia Néon (Modèle 2) — c'est la même borne : la Néon, c'est la Slim déclinée en couleurs de LED, aux mêmes offres et aux mêmes prix, sans supplément. Tu as une imprimante 3D ? Pars du plan. Tu veux tout le matériel sans te monter la tête sur les achats ? Prends le kit d'assemblage. Tu veux toutes les pièces, coque imprimée incluse ? Prends la borne complète en kit. Dans tous les cas, la borne arrive en pièces détachées, avec sa notice de montage illustrée étape par étape, façon IKEA, avec image de démonstration à chaque étape — et c'est toi qui la montes. Slim et Néon embarquent le même écran tactile 24 pouces que l'Ultra — inclus dans le Kit et la Complète, sans changer les prix. La Clipia Ultra (Modèle 3) a sa propre offre, juste en dessous.</p>
+        </div>
+
+        <div class="buy-picker">
+          <div class="bp-media">
+            <img id="buy-img" src="assets/img-8880366d916f.webp" alt="Aperçu de la coque imprimée dans la couleur choisie : noir, LED cyan et violet" />
+          </div>
+          <div>
+            <h3>Ta couleur de LED</h3>
+            <div class="swatches" role="group" aria-label="Choisir la couleur de la LED pour la commande">
+              <button type="button" class="swatch" data-color="cyan" aria-pressed="true"><span class="dot dot-cyan"></span>LED cyan / violet</button>
+              <button type="button" class="swatch" data-color="verte" aria-pressed="false"><span class="dot dot-verte"></span>LED verte</button>
+              <button type="button" class="swatch" data-color="jaune" aria-pressed="false"><span class="dot dot-jaune"></span>LED jaune doré</button>
+              <button type="button" class="swatch" data-color="orange" aria-pressed="false"><span class="dot dot-orange"></span>LED orange</button>
+            </div>
+            <p class="color-name-line">Couleur choisie : <b id="color-name-2">Noir — LED cyan / violet</b></p>
+            <p class="bp-note">Cette couleur part avec ta commande : elle est écrite dans le message WhatsApp pré-rempli des trois offres ci-dessous. Si tu paies par carte, confirme-la-nous par WhatsApp ou par téléphone juste après le paiement : le paiement par carte ne nous la transmet pas.</p>
+          </div>
+        </div>
+
+        <div class="offers">
+
+          <article class="offer">
+            <h3>Offre 1 — Le Plan</h3>
+            <p class="who">Le produit numérique complet, à imprimer chez toi.</p>
+            <div class="price"><span class="now">19,90 €</span><span class="was">29,90 €</span></div>
+            <p class="price-note">Prix de lancement — produit numérique, envoi par e-mail après commande.</p>
+            <ul>
+              <li>Fichiers STL / 3MF de toutes les pièces<small>Découpées pour un plateau 220 × 220 mm, emboîtables.</small></li>
+              <li>Notice de montage complète et illustrée<small>En français et en anglais, étape par étape.</small></li>
+              <li>PDF bonus : la liste complète du matériel, avec les liens<small>Écran tactile 24", joysticks, boutons, encodeur USB, clé HDMI émulateurs, bande LED, alimentation, visserie — tu sais exactement quoi acheter, et où.</small></li>
+              <li>Les quatre couleurs de LED incluses<small>Cyan/violet, verte, jaune doré et orange — jamais de blanc.</small></li>
+            </ul>
+            <a class="btn btn-order-plan" href="https://buy.stripe.com/fZueVd1BTaozfvG75M4F20h" target="_blank" rel="noopener">Payer par carte — 19,90 €</a>
+            <p class="pay-note">Paiement par carte : confirme ta couleur de LED par WhatsApp ou par téléphone juste après — elle n'est pas transmise avec le paiement.</p>
+            <a class="btn btn-wa" id="order-plan" href="https://wa.me/33751880650?text=Bonjour%20Clipia%20Studio%2C%20je%20veux%20commander%20le%20Plan%20de%20la%20Borne%20d%27Arcade%20Murale%20%C3%A0%2019%2C90%20%E2%82%AC.%20Couleur%20LED%20choisie%20%3A%20Noir%20%E2%80%94%20LED%20cyan%20%2F%20violet." target="_blank" rel="noopener">Commander via WhatsApp</a>
+            <p class="order-alt">ou par téléphone : <a href="tel:+33751880650">07 51 88 06 50</a></p>
+          </article>
+
+          <article class="offer">
+            <h3>Offre 2 — Le Kit Complet</h3>
+            <p class="who">Kit complet d'assemblage (sans la coque imprimée) : tout le matériel nécessaire pour assembler ta borne, livré chez toi.</p>
+            <div class="price"><span class="now">499 €</span></div>
+            <p class="price-note">Tout le matériel, prêt à assembler — il ne manque que la coque imprimée en 3D.</p>
+            <p class="tva-note">TVA non applicable, art. 293 B du CGI.</p>
+            <ul>
+              <li>Écran tactile 24 pouces<small>Le même écran tactile que la Clipia Ultra.</small></li>
+              <li>Kit arcade 2 joueurs USB<small>Joysticks, boutons et encodeur USB — prêts à brancher.</small></li>
+              <li>Clé HDMI avec émulateurs et jeux</li>
+              <li>Bande LED + contrôleur<small>Dans la couleur choisie ci-dessus : cyan/violet, verte, jaune doré ou orange — jamais de blanc.</small></li>
+              <li>Alimentation et haut-parleurs</li>
+              <li>Visserie et câblage complets<small>Tout le nécessaire pour assembler ta borne de A à Z.</small></li>
+              <li>Coque imprimée en 3D non incluse<small>Les fichiers de la coque sont vendus séparément dans le Plan numérique (Offre 1, 19,90 €), à imprimer chez toi.</small></li>
+            </ul>
+            <div class="deliv-block">
+              <p class="deliv-title">Délai d'expédition — à toi de choisir</p>
+              <div class="deliv-opts" role="group" aria-label="Choisir le délai d'expédition du Kit complet">
+                <button type="button" class="deliv-btn" data-offer="kit" data-deliv="standard" aria-pressed="true"><b>Standard — incluse</b><span>Expédition sous 20 jours, sans supplément.</span></button>
+                <button type="button" class="deliv-btn" data-offer="kit" data-deliv="rapide" aria-pressed="false"><b>Rapide — +100 €</b><span>Expédition prioritaire sous 5 à 7 jours : pièces commandées en France et préparation prioritaire.</span></button>
+              </div>
+              <p class="deliv-note" id="deliv-note-kit">Option choisie : <b>Standard</b> — expédition sous 20 jours, incluse dans le prix.</p>
+            </div>
+            <a class="btn btn-order-kit" id="pay-kit" href="https://buy.stripe.com/6oU28r4O5aozcju75M4F20j" target="_blank" rel="noopener">Payer par carte — 499 €</a>
+            <p class="pay-note" id="pay-note-kit">Paiement par carte : confirme ta couleur de LED par WhatsApp ou par téléphone juste après — elle n'est pas transmise avec le paiement.</p>
+            <a class="btn btn-wa" id="order-kit" href="https://wa.me/33751880650?text=Bonjour%20Clipia%20Studio%2C%20je%20veux%20commander%20le%20Kit%20complet%20d%27assemblage%20de%20la%20Borne%20d%27Arcade%20Murale%20%C3%A0%20499%20%E2%82%AC%20%28sans%20la%20coque%20imprim%C3%A9e%29.%20Couleur%20LED%20choisie%20%3A%20Noir%20%E2%80%94%20LED%20cyan%20%2F%20violet.%20Option%20choisie%20%3A%20Standard%20%E2%80%94%20exp%C3%A9dition%20sous%2020%20jours%20%28incluse%29." target="_blank" rel="noopener">Commander via WhatsApp</a>
+            <p class="order-alt">ou par téléphone : <a href="tel:+33751880650">07 51 88 06 50</a></p>
+          </article>
+
+          <article class="offer hot">
+            <span class="offer-flag">Kit complet à monter</span>
+            <h3>Offre 3 — Borne Complète — Kit à Monter</h3>
+            <p class="who">Toutes les pièces de la borne complète, coque imprimée incluse, livrées en kit à monter soi-même. Tu assembles ta borne toi-même, étape par étape — le plaisir de construire ta propre borne, avant la première partie.</p>
+            <div class="price"><span class="now">799 €</span></div>
+            <div class="delivery-note">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 8h11v9H3zM14 11h4l3 3v3h-7z" stroke="#ff7a1a" stroke-width="2" stroke-linejoin="round"/><circle cx="7" cy="19" r="1.8" fill="#ff7a1a"/><circle cx="17" cy="19" r="1.8" fill="#ff7a1a"/></svg>
+              <span><b>Livraison — 2 options au choix</b><br />Standard incluse : expédition sous 20 jours. Rapide +100 € : expédition prioritaire sous 5 à 7 jours. Dans les deux cas, le kit part en pièces détachées — jamais monté.</span>
+            </div>
+            <ul>
+              <li>Coque imprimée en 3D incluse<small>Toutes les pièces de la structure, imprimées par Clipia Studio, livrées détachées et prêtes à assembler.</small></li>
+              <li>Écran tactile 24 pouces inclus<small>Le même écran tactile que la Clipia Ultra.</small></li>
+              <li>Kit arcade 2 joueurs complet<small>Joysticks, boutons, encodeur USB — à assembler et à câbler toi-même, guidé par la notice.</small></li>
+              <li>Clé HDMI avec émulateurs et jeux</li>
+              <li>LED à intégrer dans la structure<small>4 couleurs au choix : cyan/violet, verte, jaune doré ou orange.</small></li>
+              <li>Alimentation, son et visserie complets<small>Haut-parleurs, alimentation et toute la visserie nécessaire au montage.</small></li>
+              <li>Notice de montage complète incluse<small>Notice de montage illustrée étape par étape, façon IKEA, avec image de démonstration à chaque étape : l'assemblage de A à Z, sans te perdre.</small></li>
+            </ul>
+            <div class="deliv-block">
+              <p class="deliv-title">Délai d'expédition — à toi de choisir</p>
+              <div class="deliv-opts" role="group" aria-label="Choisir le délai d'expédition de la Borne Complète">
+                <button type="button" class="deliv-btn" data-offer="full" data-deliv="standard" aria-pressed="true"><b>Standard — incluse</b><span>Expédition sous 20 jours, sans supplément.</span></button>
+                <button type="button" class="deliv-btn" data-offer="full" data-deliv="rapide" aria-pressed="false"><b>Rapide — +100 €</b><span>Expédition prioritaire sous 5 à 7 jours : pièces commandées en France et impression prioritaire.</span></button>
+              </div>
+              <p class="deliv-note" id="deliv-note-full">Option choisie : <b>Standard</b> — expédition sous 20 jours, incluse dans le prix.</p>
+            </div>
+            <a class="btn btn-order-full" id="pay-full" href="https://buy.stripe.com/4gMeVdfsJeEPerC4XE4F20i" target="_blank" rel="noopener">Commander et payer — 799 €</a>
+            <p class="pay-note" id="pay-note-full">Paiement par carte : confirme ta couleur de LED par WhatsApp ou par téléphone juste après — elle n'est pas transmise avec le paiement.</p>
+            <a class="btn btn-wa" id="order-full" href="https://wa.me/33751880650?text=Bonjour%20Clipia%20Studio%2C%20je%20veux%20commander%20la%20Borne%20d%27Arcade%20Murale%20compl%C3%A8te%20%E2%80%94%20kit%20%C3%A0%20monter%20%C3%A0%20799%20%E2%82%AC.%20Couleur%20LED%20choisie%20%3A%20Noir%20%E2%80%94%20LED%20cyan%20%2F%20violet.%20Option%20choisie%20%3A%20Standard%20%E2%80%94%20exp%C3%A9dition%20sous%2020%20jours%20%28incluse%29." target="_blank" rel="noopener">Commander via WhatsApp</a>
+            <p class="order-alt">ou par téléphone : <a href="tel:+33751880650">07 51 88 06 50</a></p>
+          </article>
+
+        </div>
+
+        <article class="offer offer-wide" id="ultra">
+          <span class="offer-flag">Modèle 3 · Série limitée — 100 unités seulement</span>
+          <div class="offer-grid">
+            <div class="ow-media">
+              <img src="assets/img-5eb73b2a38ad.webp" alt="Clipia Ultra, nouveau design futuriste : borne murale en capsule organique noire, anneau LED cyan flottant, écran tactile affichant l'application jukebox, deux enceintes 3 pouces intégrées sous l'écran et panneau de commande en aile avec spinner, joysticks et boutons LED" loading="lazy" />
+            </div>
+            <div>
+              <h3>Clipia Ultra — Le premium jukebox</h3>
+              <p class="who">Le Modèle 3 fait peau neuve : nouveau design futuriste validé — coque organique en capsule, anneau LED cyan flottant, panneau de commande en aile flottante. Écran 24 pouces tactile dédié au jukebox, Bluetooth contrôlé par téléphone, deux enceintes 3 pouces intégrées à la coque et box Android S905X4 à double démarrage EmuELEC pour les jeux rétro.</p>
+              <div class="price"><span class="now">1 299 €</span><span class="was">1 799 €</span></div>
+              <p class="price-note">Prix de lancement — série limitée à 100 unités. Présentation uniquement : pas d'achat en ligne pour l'Ultra.</p>
+              <ul>
+                <li>Coque organique en capsule, anneau LED cyan flottant<small>Le halo cyan flotte tout autour de la coque ; le panneau de commande forme une aile flottante sous l'écran.</small></li>
+                <li>Écran 24 pouces tactile (55 × 31 cm) — application jukebox dédiée<small>YouTube et les autres plateformes de streaming, radio internet et ta bibliothèque locale, au doigt sur l'écran.</small></li>
+                <li>Bluetooth avec contrôle par téléphone<small>Envoie ta musique depuis ton téléphone et pilote la borne à distance.</small></li>
+                <li>Deux enceintes 3 pouces visibles, intégrées à la coque<small>Ampli TPA3116 : le son sort de la coque, sous l'écran.</small></li>
+                <li>Box Android S905X4 + double démarrage EmuELEC<small>Android pour le jukebox et les applis, EmuELEC pour les jeux rétro.</small></li>
+                <li>Spinner, joysticks et boutons LED — 2 joueurs<small>Kit à monter soi-même, comme les autres Clipia, notice illustrée étape par étape incluse.</small></li>
+              </ul>
+              <p class="pay-note"><b>Statut honnête :</b> le nouveau design futuriste de l'Ultra est validé et son <b>prototype est en cours de fabrication</b> : la borne n'est pas encore fabriquée ni testée, et il n'y a <b>pas d'achat en ligne</b> pour l'Ultra. La vente ouvrira après fabrication et validation du prototype — en attendant, la liste d'intérêt est ouverte, sans engagement et sans paiement.</p>
+              <a class="btn btn-wa" href="https://wa.me/33751880650?text=Bonjour%20Clipia%20Studio%2C%20je%20veux%20rejoindre%20la%20liste%20d%27int%C3%A9r%C3%AAt%20de%20la%20Clipia%20Ultra%20%C3%A0%201%20299%20%E2%82%AC%20%28s%C3%A9rie%20limit%C3%A9e%20100%20unit%C3%A9s%29." target="_blank" rel="noopener">Rejoindre la liste d'intérêt Ultra — WhatsApp</a>
+              <p class="order-alt">ou par téléphone : <a href="tel:+33751880650">07 51 88 06 50</a></p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- ================= GALERIE ================= -->
+    <section id="galerie">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Les bornes Clipia en situation</h2>
+          <p>Salon, gaming room ou bar : une Clipia attire l'œil même éteinte. Allumée, c'est autre chose.</p>
+        </div>
+        <div class="gallery">
+          <figure>
+            <img src="assets/img-7666ff35eb43.webp" alt="Unboxing de la Clipia Slim : le coffret Clipia Wall Arcade 24 ouvert, toutes les pièces calées dans la mousse, avant le montage" loading="lazy" />
+            <figcaption>L'unboxing — le coffret, avant le montage</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img-4b8a68645b20.webp" alt="Vue éclatée technique du kit Clipia : les pièces séparées et alignées avant assemblage" loading="lazy" />
+            <figcaption>La vue éclatée du kit</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img-e977132b260c.webp" alt="Gros plan sur le panneau de contrôle et la LED de la version cyan et violet" loading="lazy" />
+            <figcaption>Panneau 2 joueurs — Cyan / Violet</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img-44af00ab4dde.webp" alt="La borne dans le noir complet, seul le ruban LED éclaire le mur" loading="lazy" />
+            <figcaption>Le halo LED, dans le noir</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img-c79c7d99bd13.webp" alt="Déclinaison tout violet de la borne d'arcade murale Clipia" loading="lazy" />
+            <figcaption>Déclinaison violet Clipia</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img-396a40075e44.webp" alt="Gros plan sur le panneau en aile flottante de la Clipia Ultra nouveau design : le spinner central entre les deux joysticks, boutons colorés, et les deux enceintes 3 pouces intégrées à la coque juste au-dessus" loading="lazy" />
+            <figcaption>Clipia Ultra — le panneau en aile et le spinner</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img-227bc51666b1.webp" alt="Gros plan macro sur l'une des deux enceintes 3 pouces intégrées à la coque capsule de la Clipia Ultra, grille métallique ronde sous l'anneau LED cyan" loading="lazy" />
+            <figcaption>Clipia Ultra — l'enceinte 3" intégrée à la coque</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img-cedee1535cd2.webp" alt="La gamme des couleurs LED Clipia Néon alignées" loading="lazy" />
+            <figcaption>Clipia Néon — la gamme des couleurs</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section id="faq">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Questions fréquentes sur les bornes Clipia</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Quelle différence entre la Clipia Slim, la Clipia Néon et la Clipia Ultra ?</summary>
+            <p>Les trois modèles partagent le même écran tactile 24 pouces. La Clipia Slim (Modèle 1) est la borne murale plate à écran tactile 24 pouces de référence : clé HDMI de jeux, LED au choix, vendue en Plan (19,90 €), Kit (499 €) et Complète en kit (799 €). La Clipia Néon (Modèle 2) est la même borne déclinée en couleurs de LED — même machine, mêmes offres : seule la couleur affichée change, via le sélecteur de la page. La Clipia Ultra (Modèle 3) est le premium au nouveau design futuriste : coque organique en capsule à anneau LED cyan flottant, écran 24 pouces tactile dédié au jukebox (streaming, radio internet, bibliothèque locale), Bluetooth contrôlé par téléphone, deux enceintes 3 pouces intégrées, box Android avec dual-boot EmuELEC, spinner et boutons LED, à 1 299 € en série limitée de 100 unités — son prototype est en cours de fabrication : elle est en présentation sur liste d'intérêt, sans achat en ligne.</p>
+          </details>
+          <details>
+            <summary>Où sont les vidéos de montage de chaque modèle ?</summary>
+            <p>Elles sont en ligne : le film de présentation des 3 bornes (25 s) ouvre la section Vidéos de l'accueil, et chaque modèle a sa propre vidéo de montage (17 s) — dans la section « Unboxing, vue éclatée, montage » de l'accueil et en grand sur sa page produit dédiée (Clipia Slim, Clipia Néon, Clipia Ultra). Chaque film suit le même ordre : logo, unboxing du packaging, vue éclatée du kit, puis le montage par un humain jusqu'à la borne au mur et la première partie, logo en fin.</p>
+          </details>
+          <details>
+            <summary>La borne est-elle livrée montée ?</summary>
+            <p>Non — pour tous les modèles vendus sur ce site, aucune borne n'est livrée montée. Chaque borne est livrée en kit, en pièces détachées, avec sa notice de montage illustrée étape par étape, façon IKEA, avec image de démonstration à chaque étape. Le montage par le client fait partie du plaisir du produit : tu construis ta propre borne, de A à Z, avant de jouer.</p>
+          </details>
+          <details>
+            <summary>Quelle imprimante faut-il pour le Plan ?</summary>
+            <p>N'importe quelle imprimante 3D avec un plateau de 220 × 220 mm ou plus. Toutes les pièces sont découpées et emboîtables pour tenir sur ce format standard, et la notice illustrée FR/EN te guide du premier fichier jusqu'à la fixation au mur.</p>
+          </details>
+          <details>
+            <summary>Quel écran puis-je installer ?</summary>
+            <p>Un écran tactile de 24 pouces — c'est le même écran tactile sur toute la gamme Clipia, Slim, Néon et Ultra. La fixation est universelle VESA 75/100 et réglable en avant/arrière comme en haut/bas, pour s'adapter aux différents modèles. Le PDF bonus du Plan donne la liste complète du matériel recommandé, avec les liens d'achat.</p>
+          </details>
+          <details>
+            <summary>Qu'est-ce qui est inclus dans la Borne Complète — kit à monter ?</summary>
+            <p>Toutes les pièces détachées : la coque imprimée en 3D, l'écran tactile 24 pouces, le kit arcade 2 joueurs, la clé HDMI avec émulateurs et jeux, l'éclairage LED, l'alimentation, le son (haut-parleurs) et la visserie complète. Le tout est livré en kit, jamais monté, avec la notice de montage illustrée étape par étape, façon IKEA, avec image de démonstration à chaque étape. C'est toi qui assembles ta borne toi-même — et c'est bien plus ludique.</p>
+          </details>
+          <details>
+            <summary>Qu'est-ce qui est inclus dans le Kit complet d'assemblage ?</summary>
+            <p>Tout le matériel nécessaire pour assembler ta borne : l'écran tactile 24 pouces, le kit arcade 2 joueurs USB, la clé HDMI avec émulateurs et jeux, la bande LED et son contrôleur, l'alimentation, les haut-parleurs, la visserie et le câblage — livré en pièces détachées, à monter toi-même avec la notice de montage illustrée étape par étape, façon IKEA, avec image de démonstration à chaque étape. Seule la coque imprimée en 3D n'est pas incluse : ses fichiers sont vendus séparément dans le Plan numérique (19,90 €), à imprimer chez toi.</p>
+          </details>
+          <details>
+            <summary>Quels sont les délais de livraison des offres physiques ?</summary>
+            <p>Pour le Kit complet (499 €) comme pour la Borne Complète — kit à monter (799 €), tu choisis entre deux options au moment de la commande. Option Standard, incluse dans le prix : expédition sous 20 jours — les pièces de chaque kit sont préparées à la commande par Clipia Studio (impression de la coque incluse pour la Borne Complète), puis expédiées chez toi en pièces détachées, avec la notice complète. Option Rapide, +100 € : expédition prioritaire sous 5 à 7 jours, grâce aux pièces commandées en France et à l'impression prioritaire. L'option Rapide se paie aussi par carte en ligne : quand tu la choisis sur l'offre, le bouton de paiement passe automatiquement au total Rapide (599 € pour le Kit complet, 899 € pour la Borne Complète) — ou commande-la via WhatsApp ou par téléphone. Le Plan numérique (19,90 €), lui, est envoyé par e-mail après commande, sans délai d'expédition. Le montage, c'est chez toi, à ton rythme.</p>
+          </details>
+          <details>
+            <summary>Quelles couleurs de LED puis-je choisir ?</summary>
+            <p>Quatre, toutes sur base noire (jamais de blanc) : cyan/violet, verte, jaune doré et orange. Choisis la tienne avec les pastilles de la page : l'aperçu change aussitôt et la couleur choisie est reprise dans ton message de commande WhatsApp.</p>
+          </details>
+          <details>
+            <summary>Comment je commande ?</summary>
+            <p>En ligne, par carte bancaire via le paiement sécurisé Stripe, depuis les boutons des offres ci-dessus — ou par WhatsApp et par téléphone au 07 51 88 06 50. On confirme ta commande et le design choisi ensemble, puis on lance l'impression et la préparation des pièces (Borne Complète — kit à monter), l'expédition du matériel en kit (Kit complet) ou l'envoi des fichiers (Plan). Dans tous les cas, la borne se monte chez toi, avec sa notice complète.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    </div><!-- /view-home -->
+
+    <!-- ================= PAGE MODÈLE : CLIPIA SLIM ================= -->
+    <div class="page-view" id="page-slim" hidden>
+      <div class="wrap">
+        <a class="mp-back" href="#modeles">← Tous les modèles — retour à l'accueil</a>
+        <div><span class="model-status mp-status">En vente</span></div>
+        <h1 class="mp-title">Clipia Slim</h1>
+        <p class="mp-sub">Modèle 1 — La référence · 620 × 526 mm · ~10–13 kg · écran tactile 24" · 2 joueurs</p>
+        <img class="mp-hero" src="assets/img-42bddb321b6b.webp" alt="Clipia Slim en situation réelle : un homme debout joue à un jeu de tir spatial sur la borne murale plate d'environ 70 cm de large, écran tactile 24 pouces à hauteur de poitrine, bandeau CLIPIA, dans un salon" />
+        <p class="mp-scale-note"><b>Photo à l'échelle réelle :</b> la borne fait environ 70 cm de large et se joue debout, panneau à hauteur de poitrine — comme sur cette image.</p>
+        <p class="mp-desc">La borne murale plate d'origine Clipia : coque noire <strong>imprimée en 3D</strong> (37 pièces emboîtables, découpées pour un plateau d'impression standard de 220 × 220 mm), <strong>écran tactile 24 pouces</strong> — le même que celui de la Clipia Ultra — sur chariot VESA 75/100 réglable au millimètre, <strong>clé HDMI avec émulateurs et jeux</strong>, et <strong>LED intégrée dans les encoches de la structure</strong> — pas collée après coup. Elle se fixe au mur comme un tableau et se monte entièrement par toi, notice illustrée étape par étape (37 étapes) à l'appui. C'est le modèle fabriqué, validé et déjà en vente.</p>
+        <ul class="model-feats">
+          <li>Écran tactile 24 pouces, fixation VESA 75/100 réglable en avant/arrière et haut/bas</li>
+          <li>Kit arcade 2 joueurs USB : joysticks, boutons LED, encodeur Zero Delay</li>
+          <li>Clé HDMI émulateurs et jeux (aucune ROM fournie : tu mets tes jeux)</li>
+          <li>LED intégrée dans la structure — 4 couleurs au choix, jamais de blanc</li>
+          <li>Fixation murale directe : panneau arrière imprimé avec accroches intégrées</li>
+        </ul>
+
+        <h2 class="mp-h2">Le film de la Slim : unboxing, vue éclatée, montage</h2>
+        <figure class="video-card mp-film">
+          <div class="video-slot">
+            <video controls playsinline preload="none" poster="assets/img-7666ff35eb43.webp" aria-label="Vidéo de montage de la Clipia Slim : logo, unboxing du coffret, vue éclatée du kit, puis la borne montée au mur avec un joueur en pleine partie, logo en fin">
+              <source src="assets/vid-236187d99254.mp4" type="video/mp4" />
+              Ton navigateur ne peut pas lire cette vidéo. <a href="assets/vid-236187d99254.mp4">Ouvrir la vidéo de montage de la Clipia Slim</a>
+            </video>
+          </div>
+          <figcaption class="video-caption">
+            <p class="v-title">Montage Clipia Slim — <span>unboxing → vue éclatée → montage par un humain</span></p>
+            <p>Le film suit l'ordre réel de ta découverte : tu ouvres le coffret, tu vois le kit en vue éclatée, et seulement ensuite le montage par un humain, jusqu'à la borne au mur et la première partie.</p>
+            <ol class="film-steps">
+              <li><b>1</b>Logo</li>
+              <li><b>2</b>Unboxing du packaging</li>
+              <li><b>3</b>Vue éclatée</li>
+              <li><b>4</b>Montage par un humain, en jeu</li>
+              <li><b>5</b>Logo final</li>
+            </ol>
+            <span class="video-meta"><span class="dot"></span>Vidéo · 17 s · 16:9 · 1920 × 1080</span>
+          </figcaption>
+        </figure>
+        <div class="mp-gallery feature-duo">
+          <figure><img src="assets/img-7666ff35eb43.webp" alt="Unboxing de la Clipia Slim : le coffret noir Clipia Wall Arcade 24 ouvert à deux mains, cadre d'écran à LED cyan et violet calé dans sa mousse, panneau 2 joueurs, sachet de visserie Clipia, câble d'alimentation et guide d'installation" loading="lazy" /><figcaption><span>Unboxing — le packaging</span>Le coffret s'ouvre : tout est calé, rangé, prêt à monter</figcaption></figure>
+          <figure><img src="assets/img-4b8a68645b20.webp" alt="Vue éclatée technique du kit Clipia Slim : panneau arrière, coins arrondis, rails latéraux LED, cadre d'écran 24 pouces, panneau de contrôle 2 joueurs et visserie, pièces séparées et alignées" loading="lazy" /><figcaption><span>Vue éclatée — mise en avant</span>Les 37 pièces du kit Slim, avant assemblage</figcaption></figure>
+        </div>
+
+        <h2 class="mp-h2">Les formules — prix de la Clipia Slim</h2>
+        <div class="mp-offers">
+          <article class="mp-offer">
+            <h3>Le Plan</h3>
+            <div class="mp-offer-price">19,90 €<span class="was">29,90 €</span></div>
+            <p>Le produit numérique complet : fichiers STL / 3MF de toutes les pièces, notice illustrée FR/EN et la liste du matériel avec les liens. Envoi par e-mail après commande.</p>
+            <a class="btn btn-order-plan" href="#offres">Commander le Plan</a>
+          </article>
+          <article class="mp-offer">
+            <h3>Le Kit Complet</h3>
+            <div class="mp-offer-price">499 €</div>
+            <p>Tout le matériel livré chez toi : écran tactile 24", kit arcade 2 joueurs, clé HDMI, LED, alimentation, son, visserie — sans la coque imprimée (fichiers dans le Plan).</p>
+            <a class="btn btn-order-kit" href="#offres">Commander le Kit</a>
+          </article>
+          <article class="mp-offer">
+            <h3>Borne Complète — kit à monter</h3>
+            <div class="mp-offer-price">799 €</div>
+            <p>Toutes les pièces, coque imprimée incluse, livrées en kit à monter soi-même avec la notice complète. TVA non applicable, art. 293 B du CGI.</p>
+            <a class="btn btn-order-full" href="#offres">Commander la Complète</a>
+          </article>
+        </div>
+
+        <h2 class="mp-h2">Choix et options</h2>
+        <div class="mp-opts">
+          <div class="mp-opt">
+            <h3>Couleur de LED</h3>
+            <p>Quatre teintes sur base noire, <strong>jamais de blanc</strong> : <strong>cyan / violet</strong> (l'identité Clipia), <strong>verte</strong>, <strong>jaune doré</strong>, <strong>orange</strong>. La bande est RGB : la couleur se règle au contrôleur et se choisit au moment de la commande, sans supplément.</p>
+          </div>
+          <div class="mp-opt">
+            <h3>Délai d'expédition — Kit et Complète</h3>
+            <ul>
+              <li><strong>Standard — incluse :</strong> expédition sous 20 jours, pièces préparées à la commande.</li>
+              <li><strong>Rapide — +100 € :</strong> expédition prioritaire sous 5 à 7 jours (pièces commandées en France, impression prioritaire). Totaux Rapide : Kit 599 €, Complète 899 €.</li>
+              <li>Le Plan numérique est envoyé par e-mail, sans délai d'expédition.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h2 class="mp-h2">La Clipia Slim en images — clique pour agrandir</h2>
+        <div class="mp-gallery">
+          <figure><img src="assets/img-7666ff35eb43.webp" alt="Unboxing de la Clipia Slim : coffret Clipia Wall Arcade 24 ouvert, cadre d'écran LED cyan et violet, panneau 2 joueurs, visserie, câble et guide d'installation calés dans la mousse" loading="lazy" /><figcaption><span>Unboxing</span>Le packaging, avant le montage</figcaption></figure>
+          <figure><img src="assets/img-4b8a68645b20.webp" alt="Vue éclatée technique du kit Clipia Slim : panneau arrière, coins, rails LED, cadre d'écran 24 pouces, panneau 2 joueurs et visserie" loading="lazy" /><figcaption><span>Vue éclatée</span>Les 37 pièces emboîtables du kit</figcaption></figure>
+          <figure><img src="assets/img-42bddb321b6b.webp" alt="Clipia Slim en situation réelle dans un salon, joueur debout aux commandes, à l'échelle réelle" loading="lazy" /><figcaption><span>En situation</span>À l'échelle réelle, joueur 1 aux commandes</figcaption></figure>
+          <figure><img src="assets/img-d98fc70d6273.webp" alt="Gros plan sur le panneau de contrôle 2 joueurs de la Clipia Slim : joysticks et boutons" loading="lazy" /><figcaption><span>Détail</span>Le panneau 2 joueurs</figcaption></figure>
+          <figure><img src="assets/img-e977132b260c.webp" alt="Gros plan sur la LED intégrée dans la coque de la Clipia Slim" loading="lazy" /><figcaption><span>Détail</span>La LED intégrée dans la structure</figcaption></figure>
+          <figure><img src="assets/img-8cb97eea09e1.jpg" alt="Un joueur debout devant la Clipia Slim accrochée au mur d'un salon, mains sur les commandes, borne à hauteur de poitrine" loading="lazy" /><figcaption><span>En situation</span>La séquence filmée de la Slim</figcaption></figure>
+          <figure><img src="assets/img-44af00ab4dde.webp" alt="La Clipia Slim dans le noir, seul le halo LED éclaire le mur" loading="lazy" /><figcaption><span>Ambiance</span>Le halo LED, dans le noir</figcaption></figure>
+        </div>
+
+        <div class="mp-cta-row">
+          <a class="btn btn-order-plan" href="#offres">Voir les offres et commander</a>
+          <a class="btn btn-wa" href="https://wa.me/33751880650?text=Bonjour%20Clipia%20Studio%2C%20j%27ai%20une%20question%20sur%20la%20Clipia%20Slim." target="_blank" rel="noopener">WhatsApp — Clipia Studio</a>
+          <a class="btn btn-full" href="tel:+33751880650">07 51 88 06 50</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PAGE MODÈLE : CLIPIA NÉON ================= -->
+    <div class="page-view" id="page-neon" hidden>
+      <div class="wrap">
+        <a class="mp-back" href="#modeles">← Tous les modèles — retour à l'accueil</a>
+        <div><span class="model-status mp-status">En vente</span></div>
+        <h1 class="mp-title">Clipia Néon</h1>
+        <p class="mp-sub">Modèle 2 — La déclinaison couleurs de la Slim · mêmes dimensions, même machine, écran tactile 24"</p>
+        <img class="mp-hero" src="assets/img-452ad78938c1.webp" alt="Clipia Néon en situation réelle : une femme debout joue à un jeu de course rétro sur la borne murale à LED violette, à hauteur de poitrine, dans une chambre gaming" />
+        <p class="mp-scale-note"><b>Photo à l'échelle réelle :</b> la borne fait environ 70 cm de large et se joue debout, panneau à hauteur de poitrine — comme sur cette image, ici en LED violette.</p>
+        <p class="mp-desc">La Clipia Néon, c'est la Clipia Slim <strong>déclinée en couleurs de LED</strong> : même coque noire imprimée en 3D (37 pièces), même écran tactile 24 pouces — celui de la Slim et de l'Ultra —, même kit arcade 2 joueurs, même bande LED RGB — <strong>seule la couleur affichée change</strong>, réglée par le contrôleur et la télécommande, en couleur fixe ou en défilements. Tu choisis ta teinte, elle part avec ta commande, <strong>sans supplément</strong>.</p>
+        <ul class="model-feats">
+          <li>La même borne que la Slim, pièce pour pièce — plan de 37 pièces fabriqué et validé</li>
+          <li>Couleurs au choix : cyan/violet, verte, jaune doré, orange — jamais de blanc</li>
+          <li>Effets depuis le contrôleur : couleur fixe ou défilements</li>
+          <li>Écran tactile 24 pouces VESA réglable, kit arcade 2 joueurs USB, clé HDMI de jeux</li>
+          <li>Mêmes formules et mêmes prix que la Slim — la couleur est incluse</li>
+        </ul>
+
+        <h2 class="mp-h2">Le film de la Néon : unboxing, vue éclatée, montage</h2>
+        <figure class="video-card mp-film">
+          <div class="video-slot">
+            <video controls playsinline preload="none" poster="assets/img-6fa8627b27b7.webp" aria-label="Vidéo de montage de la Clipia Néon : logo, unboxing du coffret en LED violette, vue éclatée du kit, puis la borne montée au mur avec une joueuse en pleine partie, logo en fin">
+              <source src="assets/vid-b6bfffa9385f.mp4" type="video/mp4" />
+              Ton navigateur ne peut pas lire cette vidéo. <a href="assets/vid-b6bfffa9385f.mp4">Ouvrir la vidéo de montage de la Clipia Néon</a>
+            </video>
+          </div>
+          <figcaption class="video-caption">
+            <p class="v-title">Montage Clipia Néon — <span>unboxing → vue éclatée → montage par un humain</span></p>
+            <p>Le film suit l'ordre réel de ta découverte : tu ouvres le coffret — ici en LED violette, dans la chambre gaming — tu vois le kit en vue éclatée, et seulement ensuite le montage par un humain, jusqu'à la borne au mur et la première partie.</p>
+            <ol class="film-steps">
+              <li><b>1</b>Logo</li>
+              <li><b>2</b>Unboxing du packaging</li>
+              <li><b>3</b>Vue éclatée</li>
+              <li><b>4</b>Montage par un humain, en jeu</li>
+              <li><b>5</b>Logo final</li>
+            </ol>
+            <span class="video-meta"><span class="dot"></span>Vidéo · 17 s · 16:9 · 1920 × 1080</span>
+          </figcaption>
+        </figure>
+        <div class="mp-gallery feature-duo">
+          <figure><img src="assets/img-6fa8627b27b7.webp" alt="Unboxing de la Clipia Néon : le coffret noir Clipia ouvert à deux mains dans une chambre gaming, cadre d'écran à LED violette calé dans sa mousse, panneau 2 joueurs aux boutons colorés, sachet de visserie, câble et guide d'installation" loading="lazy" /><figcaption><span>Unboxing — le packaging</span>Le coffret s'ouvre sur la Néon en LED violette</figcaption></figure>
+          <figure><img src="assets/img-4b8a68645b20.webp" alt="Vue éclatée technique du kit Clipia Néon — le même kit que la Slim : panneau arrière, coins, rails LED, cadre d'écran 24 pouces, panneau 2 joueurs et visserie, pièces séparées et alignées" loading="lazy" /><figcaption><span>Vue éclatée — mise en avant</span>Le kit de la Néon = celui de la Slim, 37 pièces</figcaption></figure>
+        </div>
+
+        <h2 class="mp-h2">Les formules — prix de la Clipia Néon</h2>
+        <div class="mp-offers">
+          <article class="mp-offer">
+            <h3>Le Plan</h3>
+            <div class="mp-offer-price">19,90 €<span class="was">29,90 €</span></div>
+            <p>Fichiers STL / 3MF de toutes les pièces, notice illustrée FR/EN, liste du matériel avec les liens — et les quatre couleurs de LED incluses. Envoi par e-mail.</p>
+            <a class="btn btn-order-plan" href="#offres">Commander le Plan</a>
+          </article>
+          <article class="mp-offer">
+            <h3>Le Kit Complet</h3>
+            <div class="mp-offer-price">499 €</div>
+            <p>Tout le matériel livré chez toi : écran tactile 24", bande LED RGB et contrôleur dans la couleur choisie — sans la coque imprimée (fichiers dans le Plan).</p>
+            <a class="btn btn-order-kit" href="#offres">Commander le Kit</a>
+          </article>
+          <article class="mp-offer">
+            <h3>Borne Complète — kit à monter</h3>
+            <div class="mp-offer-price">799 €</div>
+            <p>Toutes les pièces, coque imprimée incluse, dans ta couleur de LED, livrées en kit à monter avec la notice complète. TVA non applicable, art. 293 B du CGI.</p>
+            <a class="btn btn-order-full" href="#offres">Commander la Complète</a>
+          </article>
+        </div>
+
+        <h2 class="mp-h2">Choix et options</h2>
+        <div class="mp-opts">
+          <div class="mp-opt">
+            <h3>Ta couleur de LED</h3>
+            <ul>
+              <li><strong>Cyan / violet</strong> — l'identité Clipia, celle de la Slim de référence.</li>
+              <li><strong>Verte</strong> — vert électrique, très gaming room.</li>
+              <li><strong>Jaune doré</strong> — chaud, comme un néon vintage.</li>
+              <li><strong>Orange</strong> — orange feu, la plus chaude des quatre.</li>
+            </ul>
+            <p>La bande est RGB dans tous les cas : tu peux changer de teinte ensuite au contrôleur. Jamais de blanc.</p>
+          </div>
+          <div class="mp-opt">
+            <h3>Délai d'expédition — Kit et Complète</h3>
+            <ul>
+              <li><strong>Standard — incluse :</strong> expédition sous 20 jours.</li>
+              <li><strong>Rapide — +100 € :</strong> expédition prioritaire sous 5 à 7 jours. Totaux Rapide : Kit 599 €, Complète 899 €.</li>
+              <li>Le Plan numérique est envoyé par e-mail, sans délai d'expédition.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h2 class="mp-h2">La Clipia Néon en images — clique pour agrandir</h2>
+        <div class="mp-gallery">
+          <figure><img src="assets/img-6fa8627b27b7.webp" alt="Unboxing de la Clipia Néon : coffret Clipia ouvert dans une chambre gaming, cadre d'écran à LED violette, panneau 2 joueurs, visserie, câble et guide d'installation calés dans la mousse" loading="lazy" /><figcaption><span>Unboxing</span>Le packaging, avant le montage</figcaption></figure>
+          <figure><img src="assets/img-4b8a68645b20.webp" alt="Vue éclatée technique du kit Clipia Néon — le même kit que la Slim : panneau arrière, coins, rails LED, cadre d'écran 24 pouces, panneau 2 joueurs et visserie" loading="lazy" /><figcaption><span>Vue éclatée</span>Le kit de la Néon = celui de la Slim</figcaption></figure>
+          <figure><img src="assets/img-452ad78938c1.webp" alt="Clipia Néon violette en situation réelle dans une chambre gaming, joueuse debout aux commandes, à l'échelle réelle" loading="lazy" /><figcaption><span>En situation</span>LED violette, à l'échelle réelle</figcaption></figure>
+          <figure><img src="assets/img-cedee1535cd2.webp" alt="La gamme des couleurs LED de la Clipia Néon alignées sur un mur : cyan/violet, bleu, verte, orange — la même borne, seule la LED change" loading="lazy" /><figcaption><span>La gamme</span>Les déclinaisons de couleurs LED</figcaption></figure>
+          <figure><img src="assets/img-8880366d916f.webp" alt="Rendu 3D de la coque imprimée de la Clipia Néon, ruban LED cyan" loading="lazy" /><figcaption><span>Rendu coque</span>LED cyan / violet</figcaption></figure>
+          <figure><img src="assets/img-adb3fdbf3377.webp" alt="Rendu 3D de la coque imprimée de la Clipia Néon, ruban LED vert" loading="lazy" /><figcaption><span>Rendu coque</span>LED verte</figcaption></figure>
+          <figure><img src="assets/img-c32a45b886b3.webp" alt="Rendu 3D de la coque imprimée de la Clipia Néon, ruban LED jaune doré" loading="lazy" /><figcaption><span>Rendu coque</span>LED jaune doré</figcaption></figure>
+          <figure><img src="assets/img-afce4a36f780.webp" alt="Rendu 3D de la coque imprimée de la Clipia Néon, ruban LED orange" loading="lazy" /><figcaption><span>Rendu coque</span>LED orange</figcaption></figure>
+        </div>
+
+        <div class="mp-cta-row">
+          <a class="btn btn-order-plan" href="#offres">Voir les offres et commander</a>
+          <a class="btn btn-wa" href="https://wa.me/33751880650?text=Bonjour%20Clipia%20Studio%2C%20j%27ai%20une%20question%20sur%20la%20Clipia%20N%C3%A9on%20et%20ses%20couleurs%20de%20LED." target="_blank" rel="noopener">WhatsApp — Clipia Studio</a>
+          <a class="btn btn-full" href="tel:+33751880650">07 51 88 06 50</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PAGE MODÈLE : CLIPIA ULTRA ================= -->
+    <div class="page-view" id="page-ultra" hidden>
+      <div class="wrap">
+        <a class="mp-back" href="#modeles">← Tous les modèles — retour à l'accueil</a>
+        <div><span class="model-status wait mp-status">Liste d'intérêt — prototype en cours de fabrication</span></div>
+        <h1 class="mp-title">Clipia Ultra</h1>
+        <p class="mp-sub">Modèle 3 — Le premium jukebox au nouveau design futuriste · écran tactile 24" · ~70 cm de large · série limitée 100 unités</p>
+        <img class="mp-hero" src="assets/img-a5dbfafe1b10.webp" alt="Clipia Ultra, nouveau design futuriste, à l'échelle réelle : un homme debout à côté de la borne murale en capsule organique à anneau LED cyan flottant, écran tactile 24 pouces affichant l'application jukebox, panneau en aile avec spinner et boutons LED, dans un salon" />
+        <p class="mp-scale-note"><b>Photo à l'échelle réelle :</b> la borne fait environ 70 cm de large pour un écran tactile 24 pouces (55 × 31 cm) et se joue debout, panneau à hauteur de poitrine — comme sur cette image, avec la personne à côté pour l'échelle.</p>
+        <p class="mp-desc">Le produit phare Clipia change de peau : <strong>nouveau design futuriste</strong> en <strong>capsule organique</strong>, <strong>anneau LED cyan flottant</strong> tout autour de la coque et <strong>panneau de commande en aile flottante</strong>. L'écran <strong>24 pouces tactile</strong> (55 × 31 cm) pilote l'<strong>application jukebox dédiée</strong> — YouTube et les plateformes de streaming, radio internet, bibliothèque locale — le <strong>Bluetooth se contrôle depuis ton téléphone</strong>, et les <strong>deux enceintes 3 pouces visibles</strong>, intégrées à la coque sous l'écran, sont drivées par un <strong>ampli TPA3116</strong>. Pour les jeux rétro, la <strong>box Android S905X4 démarre aussi sous EmuELEC</strong> ; le panneau en aile accueille <strong>spinner, joysticks et boutons LED pour 2 joueurs</strong>. Murale, en kit à monter, comme toutes les Clipia.</p>
+        <ul class="model-feats">
+          <li>Design futuriste : coque organique en capsule, anneau LED cyan flottant, panneau en aile flottante</li>
+          <li>Écran 24 pouces tactile (55 × 31 cm) : application jukebox dédiée — streaming, radio internet, bibliothèque locale</li>
+          <li>Bluetooth avec contrôle par téléphone</li>
+          <li>Deux enceintes 3 pouces visibles intégrées à la coque + ampli TPA3116</li>
+          <li>Box Android S905X4, double démarrage EmuELEC pour les jeux rétro</li>
+          <li>Spinner, joysticks et boutons LED — 2 joueurs, kit à monter, notice illustrée CLIPIA incluse</li>
+        </ul>
+
+        <h2 class="mp-h2">Le film de l'Ultra : unboxing, vue éclatée, montage</h2>
+        <figure class="video-card mp-film">
+          <div class="video-slot">
+            <video controls playsinline preload="none" poster="assets/img-db55de62b119.webp" aria-label="Vidéo de montage de la Clipia Ultra : logo, unboxing du grand coffret CLIPIA ULTRA, vue éclatée du kit, puis la borne montée au mur avec des joueurs en pleine partie, logo en fin">
+              <source src="assets/vid-29cf109eec93.mp4" type="video/mp4" />
+              Ton navigateur ne peut pas lire cette vidéo. <a href="assets/vid-29cf109eec93.mp4">Ouvrir la vidéo de montage de la Clipia Ultra</a>
+            </video>
+          </div>
+          <figcaption class="video-caption">
+            <p class="v-title">Montage Clipia Ultra — <span>unboxing → vue éclatée → montage par un humain</span></p>
+            <p>Le film suit l'ordre réel de ta découverte : tu ouvres le grand coffret CLIPIA ULTRA, tu vois le kit du nouveau design en vue éclatée — coque capsule, écran tactile, enceintes, panneau en aile — et seulement ensuite le montage par un humain, jusqu'à la borne au mur et la première partie.</p>
+            <ol class="film-steps">
+              <li><b>1</b>Logo</li>
+              <li><b>2</b>Unboxing du packaging</li>
+              <li><b>3</b>Vue éclatée</li>
+              <li><b>4</b>Montage par un humain, en jeu</li>
+              <li><b>5</b>Logo final</li>
+            </ol>
+            <span class="video-meta"><span class="dot"></span>Vidéo · 17 s · 16:9 · 1920 × 1080</span>
+          </figcaption>
+        </figure>
+        <div class="mp-gallery feature-duo">
+          <figure><img src="assets/img-db55de62b119.webp" alt="L'emballage de la Clipia Ultra nouveau design : le grand coffret noir CLIPIA ULTRA ouvert (environ 85 × 70 × 30 cm), la borne capsule à anneau LED cyan calée dans sa mousse avec son panneau en aile, une personne debout à côté pour l'échelle, la notice posée au sol" loading="lazy" /><figcaption><span>Unboxing — le packaging</span>Le grand coffret à l'échelle de l'écran 24 pouces, la personne à côté pour l'échelle</figcaption></figure>
+          <figure><img src="assets/img-07dda52f3c0f.webp" alt="Vue éclatée des pièces du nouveau design Clipia Ultra : coque capsule, écran tactile 24 pouces, anneau LED cyan, box Android, alimentation, ampli, deux enceintes 3 pouces et panneau en aile avec spinner, joysticks et boutons LED, pièces séparées" loading="lazy" /><figcaption><span>Vue éclatée — mise en avant</span>Toutes les pièces du nouveau design, avant assemblage</figcaption></figure>
+        </div>
+
+        <h2 class="mp-h2">Prix — Clipia Ultra</h2>
+        <div class="mp-price-row">
+          <span class="mp-now">1 299 €</span>
+          <span class="mp-was">1 799 €</span>
+          <span class="mp-note">Prix de lancement — série limitée à 100 unités</span>
+        </div>
+        <p class="mp-desc"><strong>Statut honnête :</strong> le nouveau design futuriste de l'Ultra est validé et son <strong>prototype est en cours de fabrication</strong> : la borne n'est <strong>pas encore fabriquée ni testée</strong>. Il n'y a donc <strong>pas d'achat en ligne</strong> pour l'Ultra : la vente ouvrira après fabrication et validation du prototype. En attendant, la <strong>liste d'intérêt</strong> est ouverte, sans engagement et sans paiement.</p>
+
+        <h2 class="mp-h2">Choix et options</h2>
+        <div class="mp-opts">
+          <div class="mp-opt">
+            <h3>Équipement inclus</h3>
+            <ul>
+              <li><strong>Écran 24 pouces tactile</strong> (55 × 31 cm) avec application jukebox dédiée : YouTube et plateformes de streaming, radio internet, bibliothèque locale.</li>
+              <li><strong>Bluetooth avec contrôle par téléphone</strong>, ampli TPA3116 et deux enceintes 3 pouces visibles intégrées à la coque.</li>
+              <li><strong>Box Android S905X4</strong>, double démarrage EmuELEC pour les jeux rétro.</li>
+              <li><strong>Panneau en aile flottante :</strong> spinner, joysticks et boutons LED, 2 joueurs.</li>
+              <li><strong>Anneau LED cyan flottant</strong> tout autour de la coque capsule.</li>
+            </ul>
+          </div>
+          <div class="mp-opt">
+            <h3>Options et délais</h3>
+            <ul>
+              <li><strong>Formule unique :</strong> kit complet à monter soi-même, notice illustrée CLIPIA incluse — comme toutes les Clipia.</li>
+              <li><strong>Emballage :</strong> grand coffret d'environ 85 × 70 × 30 cm, à l'échelle de l'écran 24 pouces.</li>
+              <li><strong>Délais :</strong> aucun délai annoncé tant que le prototype n'est pas fabriqué et validé — les inscrits à la liste d'intérêt seront prévenus en premier, dans l'ordre.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h2 class="mp-h2">La Clipia Ultra en images — clique pour agrandir</h2>
+        <div class="mp-gallery">
+          <figure><img src="assets/img-5eb73b2a38ad.webp" alt="Le nouveau design futuriste de la Clipia Ultra : borne murale en capsule organique noire, anneau LED cyan flottant, écran tactile affichant l'application jukebox, deux enceintes 3 pouces intégrées sous l'écran et panneau en aile avec spinner, joysticks et boutons LED" loading="lazy" /><figcaption><span>Le design</span>La capsule, son anneau LED cyan et le panneau en aile</figcaption></figure>
+          <figure><img src="assets/img-a5dbfafe1b10.webp" alt="La Clipia Ultra nouveau design à l'échelle réelle : un homme debout à côté de la borne murale d'environ 70 cm de large, écran tactile 24 pouces affichant le jukebox" loading="lazy" /><figcaption><span>À l'échelle</span>Environ 70 cm de large, la personne à côté pour l'échelle</figcaption></figure>
+          <figure><img src="assets/img-2f849cce6f60.webp" alt="Deux joueurs en situation sur la Clipia Ultra nouveau design : jeu de plateforme rétro sur l'écran 24 pouces, mains sur les joysticks et les boutons LED du panneau en aile" loading="lazy" /><figcaption><span>En situation</span>Deux joueurs en pleine partie rétro</figcaption></figure>
+          <figure><img src="assets/img-7b47639aa555.webp" alt="Le jukebox tactile de la Clipia Ultra : une main touche l'écran tactile 24 pouces pour choisir un album dans l'application jukebox, anneau LED cyan autour de la coque capsule" loading="lazy" /><figcaption><span>Jukebox tactile</span>La musique se pilote au doigt sur l'écran 24"</figcaption></figure>
+          <figure><img src="assets/img-b569c5b571f9.webp" alt="Gros plan sur l'écran tactile du jukebox Clipia Ultra : un doigt sélectionne une pochette d'album, bibliothèque musicale et lecture en cours affichées, enceinte 3 pouces visible sous l'écran" loading="lazy" /><figcaption><span>Jukebox tactile</span>Streaming, radio internet et bibliothèque locale</figcaption></figure>
+          <figure><img src="assets/img-396a40075e44.webp" alt="Gros plan sur le panneau en aile flottante de la Clipia Ultra : spinner central rétroéclairé cyan entre les deux joysticks, boutons colorés, et les deux enceintes 3 pouces intégrées à la coque au-dessus du panneau" loading="lazy" /><figcaption><span>Détail</span>Le panneau en aile, le spinner et les enceintes</figcaption></figure>
+          <figure><img src="assets/img-227bc51666b1.webp" alt="Gros plan macro sur l'une des deux enceintes 3 pouces intégrées à la coque capsule de la Clipia Ultra : grille métallique ronde dans la coque noire glossy, anneau LED cyan au-dessus" loading="lazy" /><figcaption><span>Détail</span>L'enceinte 3" intégrée à la coque, ampli TPA3116</figcaption></figure>
+          <figure><img src="assets/img-07dda52f3c0f.webp" alt="Vue éclatée des pièces du nouveau design Clipia Ultra : coque capsule, écran tactile 24 pouces, anneau LED cyan, box Android, alimentation, ampli, deux enceintes 3 pouces et panneau en aile complet, pièces séparées" loading="lazy" /><figcaption><span>Vue éclatée</span>Toutes les pièces du kit, avant assemblage</figcaption></figure>
+          <figure><img src="assets/img-db55de62b119.webp" alt="L'emballage de la Clipia Ultra : le grand coffret noir CLIPIA ULTRA ouvert, environ 85 × 70 × 30 cm, la borne capsule calée dans sa mousse, une personne debout à côté pour l'échelle" loading="lazy" /><figcaption><span>Emballage</span>Le grand coffret CLIPIA ULTRA, à l'échelle du 24 pouces</figcaption></figure>
+          <figure><img src="assets/img-f54cfe3f2bfc.webp" alt="La notice d'utilisation CLIPIA ULTRA ouverte sur une table : couverture avec le logo CLIPIA et la borne capsule, pages Installation et Utilisation détaillant l'écran tactile jukebox et l'appairage Bluetooth, la borne visible en arrière-plan" loading="lazy" /><figcaption><span>La notice</span>Le guide CLIPIA ULTRA, installation et utilisation</figcaption></figure>
+        </div>
+
+        <div class="mp-cta-row">
+          <a class="btn btn-wa" href="https://wa.me/33751880650?text=Bonjour%20Clipia%20Studio%2C%20je%20veux%20rejoindre%20la%20liste%20d%27int%C3%A9r%C3%AAt%20de%20la%20Clipia%20Ultra%20%C3%A0%201%20299%20%E2%82%AC%20%28s%C3%A9rie%20limit%C3%A9e%20100%20unit%C3%A9s%29." target="_blank" rel="noopener">Rejoindre la liste d'intérêt — WhatsApp</a>
+          <a class="btn btn-full" href="tel:+33751880650">07 51 88 06 50</a>
+          <a class="btn btn-full" href="#ultra">Voir l'offre Ultra sur l'accueil</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PAGE : FAQ COMPLÈTE ================= -->
+    <div class="page-view" id="page-faq" hidden>
+      <div class="wrap">
+        <a class="mp-back" href="#modeles">← Retour à l’accueil</a>
+        <h1 class="mp-title">Questions fréquentes</h1>
+        <p class="mp-sub">Tout ce qu’il faut savoir sur les bornes Clipia Rétro Arcade</p>
+        <div class="faq" style="max-width:860px;">
+          <details>
+            <summary>Quelle différence entre la Clipia Slim, la Clipia Néon et la Clipia Ultra ?</summary>
+            <p>Les trois modèles partagent le même écran tactile 24 pouces. La Clipia Slim (Modèle 1) est la borne murale plate à écran tactile 24 pouces de référence : clé HDMI de jeux, LED au choix, vendue en Plan (19,90 €), Kit (499 €) et Complète en kit (799 €). La Clipia Néon (Modèle 2) est la même borne déclinée en couleurs de LED — même machine, mêmes offres : seule la couleur affichée change, via le sélecteur de la page. La Clipia Ultra (Modèle 3) est le premium au nouveau design futuriste : coque organique en capsule à anneau LED cyan flottant, écran 24 pouces tactile dédié au jukebox (streaming, radio internet, bibliothèque locale), Bluetooth contrôlé par téléphone, deux enceintes 3 pouces intégrées, box Android avec dual-boot EmuELEC, spinner et boutons LED, à 1 299 € en série limitée de 100 unités — son prototype est en cours de fabrication : elle est en présentation sur liste d’intérêt, sans achat en ligne.</p>
+          </details>
+          <details>
+            <summary>La borne est-elle livrée montée ?</summary>
+            <p>Non — pour tous les modèles vendus sur ce site, aucune borne n’est livrée montée. Chaque borne est livrée en kit, en pièces détachées, avec sa notice de montage illustrée étape par étape, façon IKEA, avec image de démonstration à chaque étape. Le montage par le client fait partie du plaisir du produit : tu construis ta propre borne, de A à Z, avant de jouer.</p>
+          </details>
+          <details>
+            <summary>Qu’est-ce qui est inclus dans la Borne Complète — kit à monter (799 €) ?</summary>
+            <p>Toutes les pièces détachées : la coque imprimée en 3D, l’écran tactile 24 pouces, le kit arcade 2 joueurs, la clé HDMI avec émulateurs et jeux, l’éclairage LED, l’alimentation, le son et la visserie complète. Le tout est livré en kit, jamais monté, avec la notice de montage illustrée étape par étape.</p>
+          </details>
+          <details>
+            <summary>Qu’est-ce qui est inclus dans le Kit complet d’assemblage (499 €) ?</summary>
+            <p>Tout le matériel nécessaire pour assembler ta borne : l’écran tactile 24 pouces, le kit arcade 2 joueurs USB, la clé HDMI avec émulateurs et jeux, la bande LED et son contrôleur, l’alimentation, les haut-parleurs, la visserie et le câblage — livré en pièces détachées, à monter toi-même avec la notice illustrée. Seule la coque imprimée en 3D n’est pas incluse : ses fichiers sont vendus séparément dans le Plan numérique (19,90 €), à imprimer chez toi.</p>
+          </details>
+          <details>
+            <summary>Que contient le Plan numérique (19,90 €) et comment le reçois-je ?</summary>
+            <p>Le Plan contient les fichiers STL / 3MF de toutes les pièces de la coque, la notice illustrée FR/EN et la liste du matériel recommandé avec les liens d’achat. C’est un produit numérique : il est envoyé par e-mail après la commande, sans délai d’expédition. Attention : comme c’est un contenu numérique fourni immédiatement, le droit de rétractation ne s’applique plus une fois l’envoi effectué avec ton accord — le détail est sur la page Retours &amp; remboursements.</p>
+          </details>
+          <details>
+            <summary>Quelle imprimante faut-il pour le Plan ?</summary>
+            <p>N’importe quelle imprimante 3D avec un plateau de 220 × 220 mm ou plus. Toutes les pièces sont découpées et emboîtables pour tenir sur ce format standard, et la notice illustrée FR/EN te guide du premier fichier jusqu’à la fixation au mur.</p>
+          </details>
+          <details>
+            <summary>Quel écran puis-je installer ?</summary>
+            <p>Un écran tactile de 24 pouces — c’est le même écran tactile sur toute la gamme Clipia, Slim, Néon et Ultra. La fixation est universelle VESA 75/100 et réglable en avant/arrière comme en haut/bas, pour s’adapter aux différents modèles. Le Kit complet et la Borne Complète incluent déjà l’écran tactile.</p>
+          </details>
+          <details>
+            <summary>Quelles couleurs de LED puis-je choisir ?</summary>
+            <p>Quatre, toutes sur base noire (jamais de blanc) : cyan/violet, verte, jaune doré et orange. Choisis la tienne avec les pastilles de la page d’accueil : l’aperçu change aussitôt et la couleur choisie est reprise dans ton message de commande WhatsApp.</p>
+          </details>
+          <details>
+            <summary>Comment je commande ?</summary>
+            <p>En ligne, par carte bancaire via le paiement sécurisé Stripe, depuis les boutons des offres — ou par WhatsApp et par téléphone au 07 51 88 06 50. On confirme ta commande et la couleur de LED choisie ensemble, puis on lance l’impression et la préparation des pièces (Borne Complète), l’expédition du matériel (Kit complet) ou l’envoi des fichiers (Plan).</p>
+          </details>
+          <details>
+            <summary>Quels sont les délais et les options de livraison ?</summary>
+            <p>Pour les produits physiques (Kit complet et Borne Complète) : option Standard, incluse dans le prix, expédition sous 20 jours — les pièces sont préparées à la commande. Option Rapide, +100 € : expédition prioritaire sous 5 à 7 jours (totaux Rapide : Kit 599 €, Complète 899 €). Le Plan numérique est envoyé par e-mail après commande. Le détail est sur la page Livraison.</p>
+          </details>
+          <details>
+            <summary>Puis-je changer d’avis après ma commande ?</summary>
+            <p>Oui : pour les produits physiques, tu disposes du droit de rétractation de 14 jours à compter de la réception, selon les conditions de la page Retours &amp; remboursements. Pour le Plan numérique envoyé immédiatement avec ton accord, la rétractation ne s’applique plus après l’envoi des fichiers.</p>
+          </details>
+          <details>
+            <summary>La borne est-elle garantie ?</summary>
+            <p>Oui : les produits physiques bénéficient de la garantie légale de conformité de 2 ans et de la garantie des vices cachés. Le détail et la marche à suivre sont sur la page Garantie. En cas de souci de montage ou de pièce, appelle-nous avant tout au 07 51 88 06 50 : on t’aide d’abord à résoudre le problème.</p>
+          </details>
+          <details>
+            <summary>Où sont les vidéos de montage de chaque modèle ?</summary>
+            <p>Le film de présentation des 3 bornes (25 s) ouvre la section Vidéos de l’accueil, et chaque modèle a sa propre vidéo de montage (17 s) — dans la section « Unboxing, vue éclatée, montage » de l’accueil et en grand sur sa page dédiée (Clipia Slim, Clipia Néon, Clipia Ultra). Chaque film suit le même ordre : logo, unboxing du packaging, vue éclatée du kit, puis le montage par un humain jusqu’à la borne au mur et la première partie.</p>
+          </details>
+          <details>
+            <summary>Comment rejoindre la liste d’intérêt de la Clipia Ultra ?</summary>
+            <p>La Clipia Ultra (1 299 €, série limitée de 100 unités) n’est pas encore en vente : son prototype est en cours de fabrication. Tu peux rejoindre la liste d’intérêt, sans aucun paiement, via le bouton WhatsApp de sa page dédiée ou de la section Ultra de l’accueil — on te préviendra dès l’ouverture des commandes.</p>
+          </details>
+          <details>
+            <summary>Comment contacter Clipia Studio ?</summary>
+            <p>Par téléphone ou WhatsApp au <a href="tel:+33751880650">07 51 88 06 50</a>, ou par courrier : Clipia Studio, 1 rue de la Glacière, appartement 6, 08160 Flize.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PAGE : MENTIONS LÉGALES ================= -->
+    <div class="page-view" id="page-mentions-legales" hidden>
+      <div class="wrap">
+        <a class="mp-back" href="#modeles">← Retour à l’accueil</a>
+        <h1 class="mp-title">Mentions légales</h1>
+        <p class="mp-sub">Clipia Rétro Arcade — site de vente de Clipia Studio</p>
+        <div class="legal">
+          <h3>Éditeur du site</h3>
+          <p><strong>Clipia Studio</strong>, vendeur des produits de la marque <strong>Clipia Rétro Arcade</strong> présentés sur ce site.<br />
+          Adresse : 1 rue de la Glacière, appartement 6, 08160 Flize, France.<br />
+          Téléphone / WhatsApp : <a href="tel:+33751880650">07 51 88 06 50</a>.<br />
+          SIRET : <strong>en cours d’immatriculation</strong>.<br />
+          TVA non applicable, art. 293 B du CGI.</p>
+          <h3>Directeur de la publication</h3>
+          <p>Le directeur de la publication est le représentant de Clipia Studio, joignable aux coordonnées ci-dessus.</p>
+          <h3>Hébergement</h3>
+          <p>Ce site est publié et hébergé via une plateforme de publication de pages web en ligne. Les contenus et visuels du site restent la propriété de Clipia Studio.</p>
+          <h3>Propriété intellectuelle</h3>
+          <p>La marque Clipia Rétro Arcade, le logo Clipia, les visuels, les films, les plans et les notices présentés sur ce site sont protégés. Les fichiers du Plan numérique sont vendus pour un usage personnel : ils ne peuvent être ni revendus, ni partagés, ni utilisés pour fabriquer des bornes destinées à la vente sans l’accord écrit de Clipia Studio.</p>
+          <h3>Contact</h3>
+          <p>Pour toute question sur le site ou sur une commande : téléphone ou WhatsApp au <a href="tel:+33751880650">07 51 88 06 50</a>, ou courrier à l’adresse ci-dessus.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PAGE : CGV ================= -->
+    <div class="page-view" id="page-cgv" hidden>
+      <div class="wrap">
+        <a class="mp-back" href="#modeles">← Retour à l’accueil</a>
+        <h1 class="mp-title">Conditions générales de vente</h1>
+        <p class="mp-sub">Clipia Rétro Arcade — Clipia Studio · TVA non applicable, art. 293 B du CGI</p>
+        <div class="legal">
+          <h3>1. Vendeur et champ d’application</h3>
+          <p>Les présentes conditions générales de vente (CGV) régissent les ventes conclues sur ce site entre <strong>Clipia Studio</strong> (marque Clipia Rétro Arcade), 1 rue de la Glacière, appartement 6, 08160 Flize — SIRET en cours d’immatriculation, téléphone 07 51 88 06 50 — et tout client consommateur. Toute commande vaut acceptation des présentes CGV.</p>
+          <h3>2. Produits</h3>
+          <p>Clipia Studio vend des bornes d’arcade murales <strong>en kit à monter par le client</strong> : le Plan numérique (fichiers et notice, produit dématérialisé), le Kit complet d’assemblage (matériel sans la coque imprimée) et la Borne Complète en kit (toutes les pièces, coque imprimée incluse). Aucune borne n’est livrée montée. Les caractéristiques essentielles de chaque produit sont décrites sur sa page dédiée. La Clipia Ultra est proposée uniquement en liste d’intérêt, sans paiement, tant que son prototype n’est pas validé.</p>
+          <h3>3. Prix</h3>
+          <p>Les prix affichés sont en euros, toutes taxes comprises. <strong>TVA non applicable, art. 293 B du CGI.</strong> La livraison Standard est incluse dans le prix des produits physiques ; l’option Rapide est facturée +100 € (voir la page <a href="#page-livraison">Livraison</a>). Clipia Studio peut modifier ses prix à tout moment ; le prix applicable est celui affiché au moment de la commande.</p>
+          <h3>4. Commande</h3>
+          <p>La commande se passe en ligne par carte bancaire via le paiement sécurisé Stripe, ou par WhatsApp / téléphone au 07 51 88 06 50. La commande est ferme après confirmation du paiement (commande en ligne) ou confirmation écrite de Clipia Studio (commande par WhatsApp ou téléphone). La couleur de LED choisie est confirmée avec le client au moment de la commande.</p>
+          <h3>5. Paiement</h3>
+          <p>Le paiement en ligne est traité par le prestataire sécurisé Stripe ; Clipia Studio ne conserve aucune donnée bancaire. Pour une commande passée par WhatsApp ou téléphone, les modalités de paiement sont confirmées directement avec le client avant l’expédition ou l’envoi des fichiers.</p>
+          <h3>6. Livraison</h3>
+          <p>Les délais, options et modalités de livraison sont détaillés sur la page <a href="#page-livraison">Livraison</a>, qui fait partie des présentes CGV. Le Plan numérique est livré par envoi des fichiers par e-mail après la commande.</p>
+          <h3>7. Droit de rétractation et retours</h3>
+          <p>Le client dispose d’un délai de rétractation de 14 jours pour les produits physiques, dans les conditions détaillées sur la page <a href="#page-retours">Retours &amp; remboursements</a>. Conformément à l’article L221-28 du Code de la consommation, le droit de rétractation ne peut pas être exercé pour le Plan numérique une fois son envoi (fourniture de contenu numérique) commencé avec l’accord exprès du client et sa renonciation expresse à ce droit.</p>
+          <h3>8. Garanties</h3>
+          <p>Les produits physiques bénéficient de la garantie légale de conformité (articles L217-3 et suivants du Code de la consommation) et de la garantie des vices cachés (articles 1641 et suivants du Code civil), selon les modalités de la page <a href="#page-garantie">Garantie</a>.</p>
+          <h3>9. Données personnelles</h3>
+          <p>Le traitement des données du client est décrit dans la <a href="#page-confidentialite">Politique de confidentialité</a>.</p>
+          <h3>10. Litiges et droit applicable</h3>
+          <p>Les présentes CGV sont soumises au droit français. En cas de difficulté, le client peut d’abord contacter Clipia Studio au 07 51 88 06 50 pour rechercher une solution amiable. Le client peut également recourir gratuitement à un dispositif de médiation de la consommation, ou saisir la juridiction compétente.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PAGE : RETOURS & REMBOURSEMENTS ================= -->
+    <div class="page-view" id="page-retours" hidden>
+      <div class="wrap">
+        <a class="mp-back" href="#modeles">← Retour à l’accueil</a>
+        <h1 class="mp-title">Retours &amp; remboursements</h1>
+        <p class="mp-sub">Droit de rétractation de 14 jours — Clipia Rétro Arcade · Clipia Studio</p>
+        <div class="legal">
+          <h3>Produits physiques : 14 jours pour changer d’avis</h3>
+          <p>Pour le Kit complet et la Borne Complète en kit, tu disposes d’un <strong>délai de rétractation de 14 jours</strong> à compter de la réception de ta commande (article L221-18 du Code de la consommation), sans avoir à te justifier.</p>
+          <h3>Comment exercer ta rétractation</h3>
+          <ul>
+            <li>Préviens Clipia Studio avant la fin du délai de 14 jours : par téléphone ou WhatsApp au <a href="tel:+33751880650">07 51 88 06 50</a>, ou par courrier à Clipia Studio, 1 rue de la Glacière, appartement 6, 08160 Flize.</li>
+            <li>Renvoie ensuite le produit sous 14 jours à la même adresse, <strong>complet, non monté et dans son emballage d’origine</strong> autant que possible. Les frais de retour sont à ta charge.</li>
+            <li>Le remboursement (prix du produit et livraison Standard) intervient au plus tard 14 jours après la récupération du produit ou la preuve de son expédition, par le même moyen de paiement que la commande, sauf accord différent.</li>
+          </ul>
+          <p>Si le produit est retourné incomplet, monté ou endommagé du fait du client, une décote correspondant à la dépréciation constatée peut être appliquée, conformément à la loi.</p>
+          <h3>Le cas du Plan numérique (téléchargement immédiat)</h3>
+          <p>Le Plan est un <strong>contenu numérique fourni immédiatement</strong> : les fichiers (STL / 3MF, notice, liste de matériel) sont envoyés par e-mail juste après la commande. Conformément à l’article L221-28, 13° du Code de la consommation, <strong>le droit de rétractation ne s’applique plus une fois cet envoi effectué</strong>, dès lors que tu as donné ton accord exprès à l’exécution immédiate et reconnu renoncer à ton droit de rétractation. Si les fichiers ne t’ont pas encore été envoyés, contacte-nous vite au 07 51 88 06 50 : la rétractation reste possible tant que l’envoi n’a pas eu lieu.</p>
+          <h3>Produit non conforme ou défectueux</h3>
+          <p>Si le produit reçu est non conforme ou défectueux, ce n’est pas un simple retour : c’est la garantie qui s’applique, sans frais de retour à ta charge dans ce cadre. Voir la page <a href="#page-garantie">Garantie</a> et appelle-nous au 07 51 88 06 50.</p>
+          <h3>Clipia Ultra</h3>
+          <p>La Clipia Ultra est en liste d’intérêt : aucune commande ni aucun paiement n’est encaissé pour ce modèle, il n’y a donc rien à retourner ni à rembourser à ce stade.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PAGE : LIVRAISON ================= -->
+    <div class="page-view" id="page-livraison" hidden>
+      <div class="wrap">
+        <a class="mp-back" href="#modeles">← Retour à l’accueil</a>
+        <h1 class="mp-title">Livraison</h1>
+        <p class="mp-sub">Délais et options — Clipia Rétro Arcade · Clipia Studio</p>
+        <div class="legal">
+          <h3>Des kits à monter, préparés à la commande</h3>
+          <p>Toutes les bornes Clipia sont livrées <strong>en kit, en pièces détachées, jamais montées</strong>, avec la notice de montage illustrée étape par étape. Chaque kit est préparé à la commande par Clipia Studio : impression de la coque (pour la Borne Complète), préparation et test des composants, puis expédition.</p>
+          <h3>Option Standard — incluse dans le prix</h3>
+          <p><strong>Expédition sous 20 jours</strong> à compter de la confirmation de la commande, sans frais supplémentaires : la livraison Standard est incluse dans le prix du Kit complet (499 €) et de la Borne Complète (799 €).</p>
+          <h3>Option Rapide — +100 €</h3>
+          <p><strong>Expédition prioritaire sous 5 à 7 jours</strong>, grâce aux pièces commandées en France et à l’impression prioritaire. L’option se choisit au moment de la commande : totaux Rapide de <strong>599 €</strong> pour le Kit complet et <strong>899 €</strong> pour la Borne Complète. En ligne, le bouton de paiement passe automatiquement au total Rapide quand l’option est sélectionnée ; elle peut aussi être commandée par WhatsApp ou par téléphone.</p>
+          <h3>Le Plan numérique : envoi par e-mail</h3>
+          <p>Le Plan (19,90 €) est un produit numérique : les fichiers sont <strong>envoyés par e-mail après la commande</strong>, sans délai d’expédition. Pense à vérifier tes courriers indésirables, et contacte-nous au 07 51 88 06 50 si tu ne reçois rien.</p>
+          <h3>Zone et suivi</h3>
+          <p>Les expéditions sont effectuées en France métropolitaine. À la réception, vérifie l’état du colis ; en cas de dommage visible lié au transport, signale-le au transporteur et préviens Clipia Studio au 07 51 88 06 50 dans les meilleurs délais pour que nous puissions t’aider.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PAGE : GARANTIE ================= -->
+    <div class="page-view" id="page-garantie" hidden>
+      <div class="wrap">
+        <a class="mp-back" href="#modeles">← Retour à l’accueil</a>
+        <h1 class="mp-title">Garantie</h1>
+        <p class="mp-sub">Garantie légale de conformité 2 ans — Clipia Rétro Arcade · Clipia Studio</p>
+        <div class="legal">
+          <h3>Garantie légale de conformité — 2 ans</h3>
+          <p>Les produits physiques vendus sur ce site (Kit complet, Borne Complète en kit et leurs composants : écran, kit arcade, clé HDMI, LED, alimentation, son, coque imprimée) bénéficient de la <strong>garantie légale de conformité de 2 ans</strong> à compter de la livraison (articles L217-3 et suivants du Code de la consommation). Pendant les 24 premiers mois, le défaut de conformité est présumé exister au moment de la livraison : c’est à Clipia Studio de prouver le contraire.</p>
+          <h3>Garantie des vices cachés</h3>
+          <p>Les produits bénéficient également de la garantie des vices cachés (articles 1641 et suivants du Code civil), dans un délai de 2 ans à compter de la découverte du vice.</p>
+          <h3>Comment faire jouer la garantie</h3>
+          <ul>
+            <li>Contacte Clipia Studio par téléphone ou WhatsApp au <a href="tel:+33751880650">07 51 88 06 50</a> en décrivant le problème (photos ou vidéo bienvenues : ça accélère le diagnostic).</li>
+            <li>Selon le cas, la solution sera la <strong>réparation ou le remplacement</strong> de la pièce défectueuse ; si c’est impossible ou disproportionné, un remboursement partiel ou total pourra être proposé, conformément à la loi.</li>
+            <li>Les frais de retour d’une pièce couverte par la garantie légale sont pris en charge par Clipia Studio.</li>
+          </ul>
+          <h3>Ce que la garantie ne couvre pas</h3>
+          <p>Ne sont pas couverts : les dommages résultant d’un montage non conforme à la notice fournie, d’une modification du produit, d’un usage anormal (choc, liquide, surtension) ou de l’usure normale des consommables. En cas de doute sur le montage, appelle-nous <strong>avant</strong> de forcer une pièce : on préfère t’aider en amont.</p>
+          <h3>Le Plan numérique</h3>
+          <p>Pour le Plan, si un fichier s’avère corrompu ou illisible, Clipia Studio te le renverra gratuitement par e-mail : signale-le simplement au 07 51 88 06 50.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PAGE : CONFIDENTIALITÉ ================= -->
+    <div class="page-view" id="page-confidentialite" hidden>
+      <div class="wrap">
+        <a class="mp-back" href="#modeles">← Retour à l’accueil</a>
+        <h1 class="mp-title">Politique de confidentialité</h1>
+        <p class="mp-sub">Tes données personnelles — Clipia Rétro Arcade · Clipia Studio</p>
+        <div class="legal">
+          <h3>Responsable du traitement</h3>
+          <p><strong>Clipia Studio</strong>, 1 rue de la Glacière, appartement 6, 08160 Flize — téléphone / WhatsApp : <a href="tel:+33751880650">07 51 88 06 50</a>. SIRET en cours d’immatriculation.</p>
+          <h3>Quelles données, et pourquoi</h3>
+          <ul>
+            <li><strong>Commande et livraison</strong> : nom, adresse de livraison, e-mail (pour l’envoi du Plan numérique et les confirmations) et numéro de téléphone, uniquement pour traiter ta commande, te livrer et assurer le service après-vente.</li>
+            <li><strong>Paiement</strong> : le paiement en ligne est traité par <strong>Stripe</strong> ; tes données bancaires ne transitent pas par Clipia Studio et ne sont jamais conservées par le vendeur.</li>
+            <li><strong>Échanges</strong> : si tu nous contactes par téléphone ou WhatsApp, tes coordonnées et le contenu de l’échange servent uniquement à traiter ta demande.</li>
+            <li><strong>Liste d’intérêt Clipia Ultra</strong> : le contact que tu nous laisses sert uniquement à te prévenir de l’ouverture des commandes de l’Ultra.</li>
+          </ul>
+          <h3>Partage des données</h3>
+          <p>Tes données ne sont <strong>jamais vendues</strong>. Elles ne sont transmises qu’aux seuls prestataires nécessaires à ta commande : Stripe pour le paiement et le transporteur pour la livraison.</p>
+          <h3>Durée de conservation</h3>
+          <p>Les données de commande sont conservées le temps nécessaire au traitement, à la garantie et aux obligations comptables légales. Les demandes de contact sans suite sont conservées au maximum 3 ans.</p>
+          <h3>Tes droits</h3>
+          <p>Conformément au RGPD, tu disposes des droits d’accès, de rectification, d’effacement, d’opposition, de limitation et de portabilité de tes données. Pour les exercer, contacte Clipia Studio au <a href="tel:+33751880650">07 51 88 06 50</a> ou par courrier à l’adresse ci-dessus. Tu peux aussi introduire une réclamation auprès de la CNIL (www.cnil.fr).</p>
+          <h3>Cookies</h3>
+          <p>Ce site ne dépose <strong>aucun cookie publicitaire ni outil de suivi d’audience</strong>. Seuls des éléments techniques indispensables à l’affichage peuvent être utilisés par ton navigateur ; les polices de caractères sont chargées depuis Google Fonts, ce qui peut amener ton navigateur à contacter les serveurs de Google pour les afficher.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+      <div class="wrap foot">
+        <div>
+          <img class="foot-logo" src="assets/img-dfd81b40b6f6.png" alt="Logo Clipia Rétro Arcade" loading="lazy" />
+          <div class="brand">Clipia <span>Rétro Arcade</span></div>
+          <p>Borne d'Arcade Murale par Clipia Studio — conçue et imprimée en France.<br />TVA non applicable, art. 293 B du CGI.</p>
+        </div>
+        <a class="tel" href="tel:+33751880650">07 51 88 06 50</a>
+        <nav class="foot-legal" aria-label="Informations légales et pratiques">
+          <a href="#page-faq">FAQ</a>
+          <a href="#page-mentions-legales">Mentions légales</a>
+          <a href="#page-cgv">Conditions générales de vente</a>
+          <a href="#page-retours">Retours &amp; remboursements</a>
+          <a href="#page-livraison">Livraison</a>
+          <a href="#page-garantie">Garantie</a>
+          <a href="#page-confidentialite">Politique de confidentialité</a>
+        </nav>
+      </div>
+    </footer>
+
+
+    <!-- ================= VISIONNEUSE PLEIN ÉCRAN ================= -->
+    <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image en plein écran">
+      <img id="lb-img" alt="" />
+      <p class="lb-cap" id="lb-cap"></p>
+      <button type="button" class="lb-btn lb-close" id="lb-close" aria-label="Fermer la visionneuse">×</button>
+      <button type="button" class="lb-btn lb-prev" id="lb-prev" aria-label="Image précédente">‹</button>
+      <button type="button" class="lb-btn lb-next" id="lb-next" aria-label="Image suivante">›</button>
+    </div>
+
+    <!-- ================= STICKY BAR ================= -->
+    <div class="sticky-bar">
+      <div class="sticky-inner">
+        <img class="sticky-logo" src="assets/img-dfd81b40b6f6.png" alt="" />
+        <div class="sp"><b>Clipia Rétro Arcade — 3 modèles</b><span>Slim dès 19,90 € · Néon · Ultra 1 299 €</span></div>
+        <a class="btn btn-order-plan" href="#modeles">Choisir</a>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var stageImg = document.getElementById('design-img');
+        var caption = document.getElementById('design-caption');
+        var buyImg = document.getElementById('buy-img');
+        var nameEls = [document.getElementById('color-name-1'), document.getElementById('color-name-2')];
+        var orderPlan = document.getElementById('order-plan');
+        var orderKit = document.getElementById('order-kit');
+        var orderFull = document.getElementById('order-full');
+        var payKit = document.getElementById('pay-kit');
+        var payFull = document.getElementById('pay-full');
+        var payNotes = { kit: document.getElementById('pay-note-kit'), full: document.getElementById('pay-note-full') };
+        var swatches = document.querySelectorAll('.swatch[data-color]');
+        var colors = {
+          cyan: {
+            name: 'Noir — LED cyan / violet',
+            src: 'assets/img-8880366d916f.webp',
+            alt: "Rendu 3D de la coque imprimée de la borne murale plate noire (sans écran ni joysticks), vue trois-quarts, ruban LED cyan",
+            html: '<b>Noir — LED cyan / violet</b>La coque du modèle de référence, traversée par le ruban LED cyan : l\'identité Clipia. Écran et joysticks se montent dedans.'
+          },
+          verte: {
+            name: 'Noir — LED verte',
+            src: 'assets/img-adb3fdbf3377.webp',
+            alt: "Rendu 3D de la coque imprimée de la borne murale plate noire (sans écran ni joysticks), vue trois-quarts, ruban LED vert",
+            html: '<b>Noir — LED verte</b>La même coque, le même angle : seul le ruban LED passe au vert électrique.'
+          },
+          jaune: {
+            name: 'Noir — LED jaune doré',
+            src: 'assets/img-c32a45b886b3.webp',
+            alt: "Rendu 3D de la coque imprimée de la borne murale plate noire (sans écran ni joysticks), vue trois-quarts, ruban LED jaune doré",
+            html: '<b>Noir — LED jaune doré</b>La même coque, le même angle : seul le ruban LED passe au jaune doré, chaud comme un néon vintage.'
+          },
+          orange: {
+            name: 'Noir — LED orange',
+            src: 'assets/img-afce4a36f780.webp',
+            alt: "Rendu 3D de la coque imprimée de la borne murale plate noire (sans écran ni joysticks), vue trois-quarts, ruban LED orange",
+            html: '<b>Noir — LED orange</b>La même coque, le même angle : seul le ruban LED passe à l\'orange feu.'
+          }
+        };
+        var waBase = 'https://wa.me/33751880650?text=';
+        var planText = "Bonjour Clipia Studio, je veux commander le Plan de la Borne d'Arcade Murale à 19,90 €.";
+        var kitText = "Bonjour Clipia Studio, je veux commander le Kit complet d'assemblage de la Borne d'Arcade Murale à 499 € (sans la coque imprimée).";
+        var fullText = "Bonjour Clipia Studio, je veux commander la Borne d'Arcade Murale complète — kit à monter à 799 €.";
+        var currentColor = colors.cyan;
+        var delivState = { kit: 'standard', full: 'standard' };
+        var delivSuffix = {
+          kit: {
+            standard: ' Option choisie : Standard — expédition sous 20 jours (incluse).',
+            rapide: ' Option choisie : Rapide +100 € — expédition prioritaire sous 5 à 7 jours. Total : 599 €.'
+          },
+          full: {
+            standard: ' Option choisie : Standard — expédition sous 20 jours (incluse).',
+            rapide: ' Option choisie : Rapide +100 € — expédition prioritaire sous 5 à 7 jours. Total : 899 €.'
+          }
+        };
+        // Paiement par carte : chaque option a son lien Stripe. En Standard, le
+        // bouton garde le lien d'origine (499 € / 799 €) ; en Rapide, il pointe
+        // vers le lien Rapide correspondant (599 € / 899 €) avec le libellé adapté.
+        var cardStd = {
+          kit: { btn: payKit, href: 'https://buy.stripe.com/6oU28r4O5aozcju75M4F20j', label: 'Payer par carte — 499 €', rapideHref: 'https://buy.stripe.com/28E8wP1BT54f0AM4XE4F20k', rapideLabel: 'Payer par carte — 599 € (Rapide)' },
+          full: { btn: payFull, href: 'https://buy.stripe.com/4gMeVdfsJeEPerC4XE4F20i', label: 'Commander et payer — 799 €', rapideHref: 'https://buy.stripe.com/6oU5kDfsJcwHcju61I4F201', rapideLabel: 'Commander et payer — 899 € (Rapide)' }
+        };
+        var payNoteStd = "Paiement par carte : confirme ta couleur de LED par WhatsApp ou par téléphone juste après — elle n'est pas transmise avec le paiement.";
+        var payNoteRapide = {
+          kit: "Option Rapide : le bouton ci-dessus paie le total Rapide de <b>599 €</b> par carte. Confirme ta couleur de LED par WhatsApp ou par téléphone juste après — elle n'est pas transmise avec le paiement.",
+          full: "Option Rapide : le bouton ci-dessus paie le total Rapide de <b>899 €</b> par carte. Confirme ta couleur de LED par WhatsApp ou par téléphone juste après — elle n'est pas transmise avec le paiement."
+        };
+        var delivNoteHtml = {
+          standard: 'Option choisie : <b>Standard</b> — expédition sous 20 jours, incluse dans le prix.',
+          rapide: 'Option choisie : <b>Rapide +100 €</b> — expédition prioritaire sous 5 à 7 jours : pièces commandées en France et impression prioritaire.'
+        };
+        var delivNotes = { kit: document.getElementById('deliv-note-kit'), full: document.getElementById('deliv-note-full') };
+        function updateLinks() {
+          var suffix = ' Couleur LED choisie : ' + currentColor.name + '.';
+          orderPlan.href = waBase + encodeURIComponent(planText + suffix);
+          orderKit.href = waBase + encodeURIComponent(kitText + suffix + delivSuffix.kit[delivState.kit]);
+          orderFull.href = waBase + encodeURIComponent(fullText + suffix + delivSuffix.full[delivState.full]);
+          for (var offer in cardStd) {
+            var cfg = cardStd[offer];
+            if (!cfg.btn) continue;
+            if (delivState[offer] === 'rapide') {
+              cfg.btn.href = cfg.rapideHref;
+              cfg.btn.textContent = cfg.rapideLabel;
+            } else {
+              cfg.btn.href = cfg.href;
+              cfg.btn.textContent = cfg.label;
+            }
+            if (payNotes[offer]) {
+              payNotes[offer].innerHTML = delivState[offer] === 'rapide' ? payNoteRapide[offer] : payNoteStd;
+            }
+          }
+        }
+        function select(key) {
+          var c = colors[key];
+          if (!c) return;
+          currentColor = c;
+          stageImg.src = c.src;
+          stageImg.alt = c.alt;
+          caption.innerHTML = c.html;
+          buyImg.src = c.src;
+          buyImg.alt = 'Aperçu de la coque imprimée dans la couleur choisie : ' + c.name.toLowerCase();
+          for (var i = 0; i < nameEls.length; i++) { nameEls[i].textContent = c.name; }
+          for (var j = 0; j < swatches.length; j++) {
+            swatches[j].setAttribute('aria-pressed', swatches[j].getAttribute('data-color') === key ? 'true' : 'false');
+          }
+          updateLinks();
+        }
+        for (var k = 0; k < swatches.length; k++) {
+          swatches[k].addEventListener('click', function () { select(this.getAttribute('data-color')); });
+        }
+        var delivBtns = document.querySelectorAll('.deliv-btn');
+        for (var d = 0; d < delivBtns.length; d++) {
+          delivBtns[d].addEventListener('click', function () {
+            var offer = this.getAttribute('data-offer');
+            var val = this.getAttribute('data-deliv');
+            delivState[offer] = val;
+            var group = document.querySelectorAll('.deliv-btn[data-offer="' + offer + '"]');
+            for (var g = 0; g < group.length; g++) {
+              group[g].setAttribute('aria-pressed', group[g].getAttribute('data-deliv') === val ? 'true' : 'false');
+            }
+            if (delivNotes[offer]) { delivNotes[offer].innerHTML = delivNoteHtml[val]; }
+            updateLinks();
+          });
+        }
+        // Précharge toutes les variantes pour un aperçu instantané au clic.
+        for (var key in colors) {
+          var pre = new Image();
+          pre.src = colors[key].src;
+        }
+      })();
+    </script>
+
+    <script>
+      (function () {
+        /* ---------- DIAPORAMA ACCUEIL : les 3 modèles défilent ---------- */
+        var carousel = document.getElementById('hero-carousel');
+        if (carousel) {
+          var slides = carousel.querySelectorAll('.hc-slide');
+          var dots = carousel.querySelectorAll('.hc-dot');
+          var cur = 0, timer = null;
+          var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          function go(n) {
+            cur = (n + slides.length) % slides.length;
+            for (var i = 0; i < slides.length; i++) {
+              slides[i].classList.toggle('is-active', i === cur);
+              dots[i].setAttribute('aria-pressed', i === cur ? 'true' : 'false');
+            }
+          }
+          function start() { if (!reduced && !timer) { timer = setInterval(function () { go(cur + 1); }, 5000); } }
+          function stop() { if (timer) { clearInterval(timer); timer = null; } }
+          document.getElementById('hc-prev').addEventListener('click', function () { stop(); go(cur - 1); start(); });
+          document.getElementById('hc-next').addEventListener('click', function () { stop(); go(cur + 1); start(); });
+          for (var d = 0; d < dots.length; d++) {
+            dots[d].addEventListener('click', function () { stop(); go(parseInt(this.getAttribute('data-slide'), 10)); start(); });
+          }
+          carousel.addEventListener('mouseenter', stop);
+          carousel.addEventListener('mouseleave', start);
+          carousel.addEventListener('focusin', stop);
+          carousel.addEventListener('focusout', start);
+          document.addEventListener('visibilitychange', function () { if (document.hidden) { stop(); } else { start(); } });
+          start();
+        }
+
+        /* ---------- PAGES MODÈLES : routage par ancre ---------- */
+        var homeView = document.getElementById('view-home');
+        var pageIds = { '#page-slim': 'page-slim', '#page-neon': 'page-neon', '#page-ultra': 'page-ultra', '#page-faq': 'page-faq', '#page-mentions-legales': 'page-mentions-legales', '#page-cgv': 'page-cgv', '#page-retours': 'page-retours', '#page-livraison': 'page-livraison', '#page-garantie': 'page-garantie', '#page-confidentialite': 'page-confidentialite' };
+        var navTabs = document.querySelectorAll('.site-nav a.nav-tab');
+        function route() {
+          var h = window.location.hash || '';
+          var target = pageIds[h];
+          var i, el;
+          if (target) {
+            if (homeView) { homeView.hidden = true; }
+            for (var k in pageIds) {
+              el = document.getElementById(pageIds[k]);
+              if (el) { el.hidden = pageIds[k] !== target; }
+            }
+            for (i = 0; i < navTabs.length; i++) {
+              if (navTabs[i].getAttribute('href') === h) { navTabs[i].setAttribute('aria-current', 'page'); }
+              else { navTabs[i].removeAttribute('aria-current'); }
+            }
+            window.scrollTo(0, 0);
+          } else {
+            if (homeView) { homeView.hidden = false; }
+            for (var k2 in pageIds) {
+              el = document.getElementById(pageIds[k2]);
+              if (el) { el.hidden = true; }
+            }
+            for (i = 0; i < navTabs.length; i++) { navTabs[i].removeAttribute('aria-current'); }
+            if (h.length > 1) {
+              var t = null;
+              try { t = document.querySelector(h); } catch (e) { t = null; }
+              if (t) { t.scrollIntoView(); }
+            }
+          }
+        }
+        window.addEventListener('hashchange', route);
+        route();
+        /* Filet de sécurité : un clic sur un lien « page » affiche toujours la
+           page visée, même si l'événement hashchange ne se déclenche pas
+           (ancre déjà présente dans l'adresse, webview, etc.). */
+        document.addEventListener('click', function (e) {
+          var a = e.target && e.target.closest ? e.target.closest('a[href^="#page-"]') : null;
+          if (!a) { return; }
+          var h = a.getAttribute('href');
+          if (!pageIds[h]) { return; }
+          if (window.location.hash !== h) {
+            try { window.history.pushState(null, '', h); } catch (err) { window.location.hash = h; }
+          }
+          route();
+          e.preventDefault();
+        });
+
+        /* ---------- VISIONNEUSE : galeries cliquables plein écran ---------- */
+        var lb = document.getElementById('lightbox');
+        var lbImg = document.getElementById('lb-img');
+        var lbCap = document.getElementById('lb-cap');
+        var group = [], idx = 0;
+        function captionFor(img) {
+          var fig = img.closest ? img.closest('figure') : null;
+          if (fig) {
+            var cap = fig.querySelector('figcaption');
+            if (cap && cap.textContent) { return cap.textContent.replace(/\s+/g, ' ').trim(); }
+          }
+          return img.getAttribute('alt') || '';
+        }
+        function show() {
+          var img = group[idx];
+          if (!img) { return; }
+          lbImg.src = img.currentSrc || img.src;
+          lbImg.alt = img.getAttribute('alt') || '';
+          lbCap.textContent = captionFor(img);
+          var multi = group.length > 1;
+          document.getElementById('lb-prev').style.display = multi ? '' : 'none';
+          document.getElementById('lb-next').style.display = multi ? '' : 'none';
+        }
+        function openLb(img) {
+          var scope = img.closest ? (img.closest('.mp-gallery') || img.closest('.gallery')) : null;
+          group = scope ? Array.prototype.slice.call(scope.querySelectorAll('img')) : [img];
+          idx = group.indexOf(img);
+          if (idx < 0) { idx = 0; }
+          lb.hidden = false;
+          document.body.style.overflow = 'hidden';
+          show();
+          document.getElementById('lb-close').focus();
+        }
+        function closeLb() {
+          lb.hidden = true;
+          document.body.style.overflow = '';
+          lbImg.removeAttribute('src');
+        }
+        var zoomables = document.querySelectorAll('.mp-gallery img, .gallery img, .mp-hero');
+        for (var z = 0; z < zoomables.length; z++) {
+          (function (img) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'lb-open';
+            btn.setAttribute('aria-label', 'Agrandir l’image : ' + (img.getAttribute('alt') || 'image'));
+            img.parentNode.insertBefore(btn, img);
+            btn.appendChild(img);
+            btn.addEventListener('click', function () { openLb(img); });
+          })(zoomables[z]);
+        }
+        document.getElementById('lb-close').addEventListener('click', closeLb);
+        document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); idx = (idx - 1 + group.length) % group.length; show(); });
+        document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); idx = (idx + 1) % group.length; show(); });
+        lb.addEventListener('click', function (e) { if (e.target === lb) { closeLb(); } });
+        document.addEventListener('keydown', function (e) {
+          if (lb.hidden) { return; }
+          if (e.key === 'Escape') { closeLb(); }
+          if (e.key === 'ArrowLeft') { idx = (idx - 1 + group.length) % group.length; show(); }
+          if (e.key === 'ArrowRight') { idx = (idx + 1) % group.length; show(); }
+        });
+      })();
+    </script>
+  </body>
+</html>
